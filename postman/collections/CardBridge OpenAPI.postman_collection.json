@@ -588,7 +588,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"cardId\": \"1154377797108502528\",\n    \"customerId\": \"1154370114007601153\",\n    \"type\": \"2\",\n    \"preVerified\": \"0\",\n    \"language\": \"zh\",\n    \"theme\": \"default\",\n    \"mode\":\"dark\",\n    \"ua\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36\"\n}",
+              "raw": "{\n    \"cardId\": \"1154377797108502528\",\n    \"customerId\": \"1154370114007601153\",\n    \"type\": \"1\",\n    \"language\": \"zh\",\n    \"theme\": \"default\",\n    \"mode\": \"dark\",\n    \"backgroundMode\": \"opaque\",\n    \"deviceId\": \"device-abc-123\",\n    \"userAgent\": \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1396,6 +1396,298 @@
         }
       ],
       "id": "a0995d9b-aff9-4993-9f12-41a2cc7467f1"
+    },
+    {
+      "name": "device",
+      "item": [
+        {
+          "name": "register device",
+          "id": "6e7bb636-64c9-4522-9fb9-c57b8aefdeae",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{api-key}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{X-TIMESTAMP}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{X-DAPI-NONCE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{X-SIGNATURE}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"customerId\": \"4879846599637290752\",\n    \"deviceId\": \"device-abc-123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{open-api-host}}/open-api/device/v1/register",
+              "host": [
+                "{{open-api-host}}"
+              ],
+              "path": [
+                "open-api",
+                "device",
+                "v1",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "kyt",
+      "item": [
+        {
+          "name": "kyt wallet address check",
+          "id": "8149c64e-9942-4c3d-a21b-ba20564840f1",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{api-key}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{X-TIMESTAMP}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{X-DAPI-NONCE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{X-SIGNATURE}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"businessType\": \"ADDRESS\",\n    \"kytCheckRef\": \"kyt-ref-address-001\",\n    \"customerId\": \"4879846599637290752\",\n    \"walletAddress\": \"0x1234567890abcdef\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{open-api-host}}/open-api/kyt/v1/create",
+              "host": [
+                "{{open-api-host}}"
+              ],
+              "path": [
+                "open-api",
+                "kyt",
+                "v1",
+                "create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "kyt on-chain transaction check",
+          "id": "19b62993-f11b-4716-9c1b-a031b77c765d",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{api-key}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{X-TIMESTAMP}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{X-DAPI-NONCE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{X-SIGNATURE}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"businessType\": \"TRANSACTION\",\n    \"kytCheckRef\": \"kyt-ref-tx-001\",\n    \"customerId\": \"4879846599637290752\",\n    \"transactionHash\": \"0xabcdef1234567890\",\n    \"networkCode\": \"ETH\",\n    \"asset\": \"USDT\",\n    \"direction\": \"received\",\n    \"toAddress\": \"0x1111111111111111\",\n    \"fromAddress\": \"0x2222222222222222\",\n    \"assetAmount\": 100.5,\n    \"assetAmountInUsd\": 100.5,\n    \"transactionTimestamp\": \"1723526400000\",\n    \"assetId\": \"USDT-ETH\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{open-api-host}}/open-api/kyt/v1/create",
+              "host": [
+                "{{open-api-host}}"
+              ],
+              "path": [
+                "open-api",
+                "kyt",
+                "v1",
+                "create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "kyt query result",
+          "id": "cec34393-45ac-4cd4-9267-55b8257b6d41",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{api-key}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{X-TIMESTAMP}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{X-DAPI-NONCE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{X-SIGNATURE}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{open-api-host}}/open-api/kyt/v1/detail?businessType=ADDRESS&kytCheckRef=kyt-ref-address-001",
+              "host": [
+                "{{open-api-host}}"
+              ],
+              "path": [
+                "open-api",
+                "kyt",
+                "v1",
+                "detail"
+              ],
+              "query": [
+                {
+                  "key": "businessType",
+                  "value": "ADDRESS"
+                },
+                {
+                  "key": "kytCheckRef",
+                  "value": "kyt-ref-address-001"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "kyc-extra-info-ticket",
+      "item": [
+        {
+          "name": "list kyc extra info ticket",
+          "id": "d980a135-1f8d-49e2-bd1f-16fb465012a5",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{api-key}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{X-TIMESTAMP}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{X-DAPI-NONCE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{X-SIGNATURE}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{open-api-host}}/open-api/kyc-extra-info-ticket/v1/list?cardOrderId=4648341259241665024",
+              "host": [
+                "{{open-api-host}}"
+              ],
+              "path": [
+                "open-api",
+                "kyc-extra-info-ticket",
+                "v1",
+                "list"
+              ],
+              "query": [
+                {
+                  "key": "cardOrderId",
+                  "value": "4648341259241665024"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
     }
   ],
   "event": [

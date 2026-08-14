@@ -1323,6 +1323,73 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "card-bill-pdf",
+          "id": "e23075c4-e095-4560-8120-1034fc400904",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{SIGNATURE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{timestamp}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{nonce}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/card/v1/bill-pdf?externalUserId=68c80b21-ffde-4d02-afa0-6765afc48e36&year=2026&month=7",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "card",
+                "v1",
+                "bill-pdf"
+              ],
+              "query": [
+                {
+                  "key": "externalUserId",
+                  "value": "68c80b21-ffde-4d02-afa0-6765afc48e36"
+                },
+                {
+                  "key": "year",
+                  "value": "2026"
+                },
+                {
+                  "key": "month",
+                  "value": "7"
+                }
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -2260,7 +2327,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"externalUserId\": \"0eba0454-2c38-429f-ac48-10352b66a9c6\",\n    \"categoryId\": 30102001,\n    \"applyRef\": \"test12\",\n    \"kybInfo\": {\n        \"companyName\": \"test companyName\"\n    }\n}",
+              "raw": "{\n    \"externalUserId\": \"0eba0454-2c38-429f-ac48-10352b66a9c6\",\n    \"categoryId\": 30102001,\n    \"applyRef\": \"test12\",\n    \"kybInfo\": {\n        \"companyName\": \"test companyName\",\n        \"payorName\": \"Test Payor Co Ltd\",\n        \"dobr\": \"2018-01-15\",\n        \"nationality\": \"SG\",\n        \"idType\": \"ACBP\",\n        \"idNumber\": \"201801234K\",\n        \"addressLine1\": \"1 Raffles Place\",\n        \"addressLine2\": \"#20-01\",\n        \"city\": \"Singapore\",\n        \"postcode\": \"048616\",\n        \"country\": \"SG\"\n    }\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2512,6 +2579,56 @@
       "name": "digitalWallet",
       "item": [
         {
+          "name": "bind-wallet-ticket",
+          "id": "717aaabb-4b36-4396-8c84-e14aa1b8732e",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{SIGNATURE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{timestamp}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{nonce}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"externalUserId\": \"68c80b21-ffde-4d02-afa0-6765afc48e36\",\n    \"cardIds\": [\n        \"4801387990654459905\"\n    ],\n    \"originRef\": \"originator-bind-ref-001\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/card/v1/bind-wallet-ticket",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "card",
+                "v1",
+                "bind-wallet-ticket"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
           "name": "apple-bind-wallet",
           "request": {
             "method": "POST",
@@ -2679,6 +2796,56 @@
                 "simulation",
                 "v2",
                 "fund-auth"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "sim-deposit-v2",
+          "id": "8b0d2c18-d8a2-418c-8a81-b58f13b3f898",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{SIGNATURE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{timestamp}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{nonce}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"chain\": \"TRON\",\n    \"currency\": \"USDT\",\n    \"amount\": 100.5,\n    \"address\": \"TRX_ADDRESS_ALLOCATED_BY_V2_DEPOSIT_ADDRESS\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/simulation/v2/deposit",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "simulation",
+                "v2",
+                "deposit"
               ]
             }
           },
