@@ -1,5 +1,20 @@
 ## Change Logs
 
+# 20260805
+__Simulation__
+
+- POST /simulation/v2/deposit
+
+# 20260715
+__Card__
+
+- GET /card/v1/bill-pdf
+
+# 20260702
+__DigitalWallet__
+
+- POST /card/v1/bind-wallet-ticket
+
 # 20260525
 __KYC__
 

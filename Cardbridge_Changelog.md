@@ -1,5 +1,21 @@
 ## Change Logs
 
+# 20260805
+__KYC__
+
+- GET /open-api/kyc-extra-info-ticket/v1/list
+
+# 20260728
+__Device__
+
+- POST /open-api/device/v1/register
+
+# 20260715
+__KYT__
+
+- POST /open-api/kyt/v1/create
+- GET /open-api/kyt/v1/detail
+
 # 20260611
 __card order__
 
