@@ -58,6 +58,56 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "send-email-code",
+          "id": "3821a943-0274-49ac-8f44-961532f4466b",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{SIGNATURE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{timestamp}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{nonce}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"test@example.com\",\n    \"externalUserId\": \"68c80b21-ffde-4d02-afa0-6765afc48e36\",\n    \"behavioral\": \"REGISTER\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/captcha/v1/send-email-code",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "captcha",
+                "v1",
+                "send-email-code"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -198,12 +248,9 @@
               }
             ],
             "url": {
-              "raw": "https://api.uatdcd.com/account/v2/kyc-status?externalUserId=1bc790ec-c38a-4d41-8ecb-bb0f3bbf615c",
-              "protocol": "https",
+              "raw": "{{host}}/account/v2/kyc-status?externalUserId=1bc790ec-c38a-4d41-8ecb-bb0f3bbf615c",
               "host": [
-                "api",
-                "uatdcd",
-                "com"
+                "{{host}}"
               ],
               "path": [
                 "account",
@@ -266,61 +313,6 @@
                   "value": "",
                   "disabled": true
                 }
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "guidance-url(URL-apply)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-DAPI-API-KEY",
-                "value": "{{apiKey}}",
-                "type": "text"
-              },
-              {
-                "key": "X-DAPI-SIGN",
-                "value": "{{SIGNATURE}}",
-                "type": "text"
-              },
-              {
-                "key": "X-DAPI-TIMESTAMP",
-                "value": "{{timestamp}}",
-                "type": "text"
-              },
-              {
-                "key": "X-DAPI-NONCE",
-                "value": "{{nonce}}",
-                "type": "text"
-              },
-              {
-                "key": "",
-                "value": "",
-                "type": "text",
-                "disabled": true
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"action\":\"KYC_GUIDE\", \n    \"externalUserId\": \"442e0a33-0a31-40b5-ae64-7b9d562faa1f\",\n    \"successRedirectUrl\":\"https://www.baidu.com\",\n    \"errorRedirectUrl\":\"https://www.google.com\",\n    \"cardMantissa\":\"1111\",\n    \"language\":\"en\",\n    \"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{host}}/redirect/v1/guidance-link",
-              "host": [
-                "{{host}}"
-              ],
-              "path": [
-                "redirect",
-                "v1",
-                "guidance-link"
               ]
             }
           },
@@ -582,6 +574,70 @@
           "response": []
         },
         {
+          "name": "virtual-card-detail",
+          "id": "1c689e0a-89c2-45a5-bee7-27ac9281abdb",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{SIGNATURE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{timestamp}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{nonce}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/card/v1/virtual-card/detail?externalUserId=68c80b21-ffde-4d02-afa0-6765afc48e36&applyRef=apply-ref-001",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "card",
+                "v1",
+                "virtual-card",
+                "detail"
+              ],
+              "query": [
+                {
+                  "key": "externalUserId",
+                  "value": "68c80b21-ffde-4d02-afa0-6765afc48e36"
+                },
+                {
+                  "key": "applyRef",
+                  "value": "apply-ref-001"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
           "name": "file-upload-prepare",
           "request": {
             "method": "POST",
@@ -723,196 +779,6 @@
       "name": "card",
       "item": [
         {
-          "name": "card-list(废弃)",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "X-DAPI-API-KEY",
-                "value": "{{apiKey}}",
-                "type": "text"
-              },
-              {
-                "key": "X-DAPI-SIGN",
-                "value": "{{SIGNATURE}}",
-                "type": "text"
-              },
-              {
-                "key": "X-DAPI-TIMESTAMP",
-                "value": "{{timestamp}}",
-                "type": "text"
-              },
-              {
-                "key": "X-DAPI-NONCE",
-                "value": "{{nonce}}",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{host}}/card/v1/list",
-              "host": [
-                "{{host}}"
-              ],
-              "path": [
-                "card",
-                "v1",
-                "list"
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "card-detail",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "X-DAPI-API-KEY",
-                "value": "{{apiKey}}",
-                "type": "text"
-              },
-              {
-                "key": "X-DAPI-SIGN",
-                "value": "{{SIGNATURE}}",
-                "type": "text"
-              },
-              {
-                "key": "X-DAPI-TIMESTAMP",
-                "value": "{{timestamp}}",
-                "type": "text"
-              },
-              {
-                "key": "X-DAPI-NONCE",
-                "value": "{{nonce}}",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{host}}/card/v1/detail?externalUserId=68c80b21-ffde-4d02-afa0-6765afc48e36&cardMantissa=5187",
-              "host": [
-                "{{host}}"
-              ],
-              "path": [
-                "card",
-                "v1",
-                "detail"
-              ],
-              "query": [
-                {
-                  "key": "externalUserId",
-                  "value": "68c80b21-ffde-4d02-afa0-6765afc48e36"
-                },
-                {
-                  "key": "cardMantissa",
-                  "value": "5187"
-                }
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "card-detail-v2",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "X-DAPI-API-KEY",
-                "value": "{{apiKey}}",
-                "type": "text"
-              },
-              {
-                "key": "X-DAPI-SIGN",
-                "value": "{{SIGNATURE}}",
-                "type": "text"
-              },
-              {
-                "key": "X-DAPI-TIMESTAMP",
-                "value": "{{timestamp}}",
-                "type": "text"
-              },
-              {
-                "key": "X-DAPI-NONCE",
-                "value": "{{nonce}}",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{host}}/card/v2/detail?externalUserId=68c80b21-ffde-4d02-afa0-6765afc48e36&cardId=4801387990654459905",
-              "host": [
-                "{{host}}"
-              ],
-              "path": [
-                "card",
-                "v2",
-                "detail"
-              ],
-              "query": [
-                {
-                  "key": "externalUserId",
-                  "value": "68c80b21-ffde-4d02-afa0-6765afc48e36"
-                },
-                {
-                  "key": "cardId",
-                  "value": "4801387990654459905",
-                  "type": "text"
-                }
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "card-block",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-DAPI-API-KEY",
-                "value": "{{apiKey}}",
-                "type": "text"
-              },
-              {
-                "key": "X-DAPI-SIGN",
-                "value": "{{SIGNATURE}}",
-                "type": "text"
-              },
-              {
-                "key": "X-DAPI-TIMESTAMP",
-                "value": "{{timestamp}}",
-                "type": "text"
-              },
-              {
-                "key": "X-DAPI-NONCE",
-                "value": "{{nonce}}",
-                "type": "text"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"externalUserId\":\"fafb3568-ac65-4b05-ae5f-c0d32dcdc6d3\",\n    \"block\":true,\n    \"cardMantissa\":\"0583\",\n    \"smsCode\":\"111111\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{host}}/card/v1/block",
-              "host": [
-                "{{host}}"
-              ],
-              "path": [
-                "card",
-                "v1",
-                "block"
-              ]
-            }
-          },
-          "response": []
-        },
-        {
           "name": "card-block-v2",
           "request": {
             "method": "POST",
@@ -1019,88 +885,6 @@
           "response": []
         },
         {
-          "name": "card-transactions(不推荐使用)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-DAPI-API-KEY",
-                "value": "{{apiKey}}",
-                "type": "text"
-              },
-              {
-                "key": "X-DAPI-SIGN",
-                "value": "{{SIGNATURE}}",
-                "type": "text"
-              },
-              {
-                "key": "X-DAPI-TIMESTAMP",
-                "value": "{{timestamp}}",
-                "type": "text"
-              },
-              {
-                "key": "X-DAPI-NONCE",
-                "value": "{{nonce}}",
-                "type": "text"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"externalUserId\":\"68c80b21-ffde-4d02-afa0-6765afc48e36\",\n    \"cardMantissa\":\"5187\",\n    \"page\":\"1\",\n    \"size\":\"10\"\n    }",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{host}}/card/v1/transactions",
-              "host": [
-                "{{host}}"
-              ],
-              "path": [
-                "card",
-                "v1",
-                "transactions"
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "card-statements",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{host}}/card/v1/statements?externalUserId=68c80b21-ffde-4d02-afa0-6765afc48e36&page=1&rows=100",
-              "host": [
-                "{{host}}"
-              ],
-              "path": [
-                "card",
-                "v1",
-                "statements"
-              ],
-              "query": [
-                {
-                  "key": "externalUserId",
-                  "value": "68c80b21-ffde-4d02-afa0-6765afc48e36"
-                },
-                {
-                  "key": "page",
-                  "value": "1"
-                },
-                {
-                  "key": "rows",
-                  "value": "100"
-                }
-              ]
-            }
-          },
-          "response": []
-        },
-        {
           "name": "card-statements-v2",
           "request": {
             "method": "GET",
@@ -1138,44 +922,6 @@
                   "value": null,
                   "type": "text",
                   "disabled": true
-                }
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "card-statements-detail",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{host}}/card/v1/statements/detail?externalUserId=68c80b21-ffde-4d02-afa0-6765afc48e36&page=1&rows=100&statementId=NO_POSTED",
-              "host": [
-                "{{host}}"
-              ],
-              "path": [
-                "card",
-                "v1",
-                "statements",
-                "detail"
-              ],
-              "query": [
-                {
-                  "key": "externalUserId",
-                  "value": "68c80b21-ffde-4d02-afa0-6765afc48e36"
-                },
-                {
-                  "key": "page",
-                  "value": "1"
-                },
-                {
-                  "key": "rows",
-                  "value": "100"
-                },
-                {
-                  "key": "statementId",
-                  "value": "NO_POSTED"
                 }
               ]
             }
@@ -1259,35 +1005,6 @@
                 {
                   "key": "rows",
                   "value": "50"
-                }
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "physical-shipping-info",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{host}}/card/v1/physical-shipping-info?externalUserId=b85791a1-a518-4e44-b7f5-d5e01ec6ffed&cardMantissa=3596",
-              "host": [
-                "{{host}}"
-              ],
-              "path": [
-                "card",
-                "v1",
-                "physical-shipping-info"
-              ],
-              "query": [
-                {
-                  "key": "externalUserId",
-                  "value": "b85791a1-a518-4e44-b7f5-d5e01ec6ffed"
-                },
-                {
-                  "key": "cardMantissa",
-                  "value": "3596"
                 }
               ]
             }
@@ -1390,112 +1107,134 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "card-detail-v3",
+          "id": "296feb8c-19f2-4609-861f-c16765b530f0",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{SIGNATURE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{timestamp}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{nonce}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/card/v3/detail?externalUserId=68c80b21-ffde-4d02-afa0-6765afc48e36&cardId=4801387990654459905",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "card",
+                "v3",
+                "detail"
+              ],
+              "query": [
+                {
+                  "key": "externalUserId",
+                  "value": "68c80b21-ffde-4d02-afa0-6765afc48e36"
+                },
+                {
+                  "key": "cardId",
+                  "value": "4801387990654459905"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "card-apply-list",
+          "id": "a19e08ab-2152-4978-aa17-f995e395782d",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{SIGNATURE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{timestamp}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{nonce}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/card/v1/apply-list?externalUserId=68c80b21-ffde-4d02-afa0-6765afc48e36",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "card",
+                "v1",
+                "apply-list"
+              ],
+              "query": [
+                {
+                  "key": "externalUserId",
+                  "value": "68c80b21-ffde-4d02-afa0-6765afc48e36"
+                }
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
     {
       "name": "wallet",
       "item": [
-        {
-          "name": "coin-list(废弃)",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "X-DAPI-API-KEY",
-                "value": "{{apiKey}}",
-                "type": "text"
-              },
-              {
-                "key": "X-DAPI-SIGN",
-                "value": "{{SIGNATURE}}",
-                "type": "text"
-              },
-              {
-                "key": "X-DAPI-TIMESTAMP",
-                "value": "{{timestamp}}",
-                "type": "text"
-              },
-              {
-                "key": "X-DAPI-NONCE",
-                "value": "{{nonce}}",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{host}}/crypto/v1/network-coin?type=DEPOSIT",
-              "host": [
-                "{{host}}"
-              ],
-              "path": [
-                "crypto",
-                "v1",
-                "network-coin"
-              ],
-              "query": [
-                {
-                  "key": "type",
-                  "value": "DEPOSIT"
-                }
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "deposit-address-v1（废弃）",
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "X-DAPI-API-KEY",
-                "value": "{{apiKey}}",
-                "type": "text"
-              },
-              {
-                "key": "X-DAPI-SIGN",
-                "value": "{{SIGNATURE}}",
-                "type": "text"
-              },
-              {
-                "key": "X-DAPI-TIMESTAMP",
-                "value": "{{timestamp}}",
-                "type": "text"
-              },
-              {
-                "key": "X-DAPI-NONCE",
-                "value": "{{nonce}}",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{host}}/crypto/v1/deposit-address?network=TRON&coin=USDC&externalUserId=46438c1a-3bec-464d-93ca-c69699b54e8e",
-              "host": [
-                "{{host}}"
-              ],
-              "path": [
-                "crypto",
-                "v1",
-                "deposit-address"
-              ],
-              "query": [
-                {
-                  "key": "network",
-                  "value": "TRON"
-                },
-                {
-                  "key": "coin",
-                  "value": "USDC"
-                },
-                {
-                  "key": "externalUserId",
-                  "value": "46438c1a-3bec-464d-93ca-c69699b54e8e"
-                }
-              ]
-            }
-          },
-          "response": []
-        },
         {
           "name": "deposit-address-v2",
           "request": {
@@ -2255,6 +1994,56 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "qrpay/v1/submit-extra-info",
+          "id": "d7f5a906-d8d8-4f10-ae72-c1e14889084d",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{SIGNATURE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{timestamp}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{nonce}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"externalUserId\": \"b6fd22de-c7d5-44fa-b692-b9b575ed2ffb\",\n    \"requestNumber\": \"REQ20261202001\",\n    \"poiInfo\": {\n        \"poiHolderName\": \"ZHANG SAN\",\n        \"nationality\": \"CN\",\n        \"dateOfBirth\": \"1990-01-01\",\n        \"poiType\": \"PASSPORT\",\n        \"poiNumber\": \"E12345678\",\n        \"poiCountryCode\": \"CN\",\n        \"poiIssueDate\": \"2020-01-01\",\n        \"poiExpiryDate\": \"2030-01-01\"\n    }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/qrpay/v1/submit-extra-info",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "qrpay",
+                "v1",
+                "submit-extra-info"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -2499,7 +2288,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"externalTranId\": \"tranid_17188\",\n  \"externalUserId\": \"3be6b937-7fe6-4051-be34-976a75e7b3b2\",\n  \"amount\": 1.01,\n  \"currency\": \"USD\",\n  \"payeeName\": \"DCS CARD CENTRE PTE. LTD\",\n  \"payeeAddress\": \"XXX address no.123,sh,pudong\",\n  \"payeeBankAccountNo\": \"0106561073\",\n  \"payeeBankSwiftBic\": \"SCBLSG22XXX\",\n  \"payeeBankCountryCode\": \"SG\",\n  \"purposeOfPayment\": \"OTHR\"\n}",
+              "raw": "{\n  \"externalTranId\": \"tranid_17188\",\n  \"externalUserId\": \"3be6b937-7fe6-4051-be34-976a75e7b3b2\",\n  \"amount\": 1.01,\n  \"currency\": \"USD\",\n  \"payeeName\": \"DCS CARD CENTRE PTE. LTD\",\n  \"payeeAddress\": \"XXX address no.123,sh,pudong\",\n  \"payeeBankAccountNo\": \"0106561073\",\n  \"payeeBankSwiftBic\": \"SCBLSG22XXX\",\n  \"payeeBankCountryCode\": \"SG\",\n  \"purposeOfPayment\": \"OTHR\",\n  \"fundMode\": \"COMMON\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2568,6 +2357,56 @@
                 "financial-connection",
                 "v1",
                 "query-tran-list"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "query-bank-transfer-list",
+          "id": "b2bb979a-e21b-46fa-b966-fbac204adea4",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{SIGNATURE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{timestamp}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{nonce}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"externalUserId\": \"0eba0454-2c38-429f-ac48-10352b66a9c6\",\n    \"vaNumber\": \"1234567890\",\n    \"internalTranIdList\": [\n        \"4859070099673603840\"\n    ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/financial-connection/v1/query-bank-transfer-list",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "financial-connection",
+                "v1",
+                "query-bank-transfer-list"
               ]
             }
           },
@@ -2746,34 +2585,6 @@
       "name": "simulation",
       "item": [
         {
-          "name": "fund-auth",
-          "request": {
-            "method": "POST",
-            "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"externalUserId\": \"442e0a33-0a31-40b5-ae64-7b9d562faa1f\",\n    \"cardMantissa\": \"2453\",\n    \"authType\": \"EXPEND\",\n    \"amount\": \"10.5\",\n    \"currency\": \"USD\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{host}}/simulation/v1/fund-auth",
-              "host": [
-                "{{host}}"
-              ],
-              "path": [
-                "simulation",
-                "v1",
-                "fund-auth"
-              ]
-            }
-          },
-          "response": []
-        },
-        {
           "name": "fund-auth-v2",
           "request": {
             "method": "POST",
@@ -2850,6 +2661,107 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "generate-kyc-token",
+          "id": "71c2b8f7-cb98-4dfc-96e2-a9deef60f0bb",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{SIGNATURE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{timestamp}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{nonce}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"externalUserId\": \"68c80b21-ffde-4d02-afa0-6765afc48e36\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/simulation/v1/generate-kyc-token",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "simulation",
+                "v1",
+                "generate-kyc-token"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "query-code",
+          "id": "31ed3552-479d-4bd4-b127-5bcf9d759876",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{SIGNATURE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{timestamp}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{nonce}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"verificationCodeType\": \"MOBILE\",\n    \"phoneCountryCode\": \"SG\",\n    \"phoneNumber\": \"81234567\",\n    \"behavioral\": \"REGISTER\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/open-api-decard/simulation/v1/query-code",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "open-api-decard",
+                "simulation",
+                "v1",
+                "query-code"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -2876,6 +2788,932 @@
                   "key": "externalUserId",
                   "value": "222fdca8-3ba2-4e8e-8c3a-7702ef7807ef"
                 }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "kycTicket",
+      "item": [
+        {
+          "name": "apply-kyc",
+          "id": "02609025-c7f6-4e37-9ce9-f08304760b32",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{SIGNATURE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{timestamp}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{nonce}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"kycTicketRef\": \"kyc-ticket-ref-001\",\n    \"externalUserId\": \"68c80b21-ffde-4d02-afa0-6765afc48e36\",\n    \"poiFiles\": [\n        {\n            \"poiUrl\": \"https://example.com/poi-front.jpg\",\n            \"poiType\": \"PASSPORT\",\n            \"poiCountryCode\": \"SG\"\n        }\n    ],\n    \"poaFiles\": [\n        {\n            \"poaUrl\": \"https://example.com/poa.pdf\",\n            \"poaType\": \"UTILITY_BILL\",\n            \"poaCountryCode\": \"SG\"\n        }\n    ],\n    \"careerInfo\": {\n        \"employmentStatus\": \"EMPLOYED\",\n        \"employerName\": \"DCS\",\n        \"occupation\": \"Engineer\",\n        \"purposeOfAccount\": \"PAYMENT\",\n        \"sourceOfFunds\": \"SALARY\",\n        \"sourceOfFundsCountryCode\": \"SG\"\n    },\n    \"email\": \"test@example.com\",\n    \"mobileAreaCode\": \"SG\",\n    \"mobilePhone\": \"81234567\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/kyc-ticket/v1/apply-kyc",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "kyc-ticket",
+                "v1",
+                "apply-kyc"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "apply-kyc-h5",
+          "id": "52f5bf53-605b-43a8-a331-5bce3f193460",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{SIGNATURE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{timestamp}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{nonce}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"kycTicketRef\": \"kyc-ticket-ref-002\",\n    \"externalUserId\": \"68c80b21-ffde-4d02-afa0-6765afc48e36\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/kyc-ticket/v1/apply-kyc-h5",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "kyc-ticket",
+                "v1",
+                "apply-kyc-h5"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "kyc-ticket-detail",
+          "id": "f1a5b296-8c8c-4a4c-856d-3ea2bc673da7",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{SIGNATURE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{timestamp}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{nonce}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/kyc-ticket/v1/detail?externalUserId=68c80b21-ffde-4d02-afa0-6765afc48e36&kycTicketRef=kyc-ticket-ref-001",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "kyc-ticket",
+                "v1",
+                "detail"
+              ],
+              "query": [
+                {
+                  "key": "externalUserId",
+                  "value": "68c80b21-ffde-4d02-afa0-6765afc48e36"
+                },
+                {
+                  "key": "kycTicketRef",
+                  "value": "kyc-ticket-ref-001"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "fastPayIn",
+      "item": [
+        {
+          "name": "wallet-list",
+          "id": "85fa7be9-90ff-4b5f-91ce-65d6e9bbb980",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{SIGNATURE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{timestamp}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{nonce}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/open-api-decard/deposit-fastpayin/v1/wallet-list",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "open-api-decard",
+                "deposit-fastpayin",
+                "v1",
+                "wallet-list"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "create",
+          "id": "9a005044-4ee7-4409-905f-cacc0bc7b4a1",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{SIGNATURE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{timestamp}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{nonce}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"externalUserId\": \"68c80b21-ffde-4d02-afa0-6765afc48e36\",\n    \"orderRef\": \"fpi-order-ref-001\",\n    \"amount\": \"100.00\",\n    \"currency\": \"USDT\",\n    \"walletCode\": \"BINANCE\",\n    \"chain\": \"TRON\",\n    \"successRedirectUrl\": \"https://example.com/success\",\n    \"errorRedirectUrl\": \"https://example.com/error\",\n    \"pendingRedirectUrl\": \"https://example.com/pending\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/open-api-decard/deposit-fastpayin/v1/create",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "open-api-decard",
+                "deposit-fastpayin",
+                "v1",
+                "create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "detail",
+          "id": "c2ada07d-c65b-45eb-9c07-092eee0b2c50",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{SIGNATURE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{timestamp}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{nonce}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/open-api-decard/deposit-fastpayin/v1/detail?externalUserId=68c80b21-ffde-4d02-afa0-6765afc48e36&orderRef=fpi-order-ref-001",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "open-api-decard",
+                "deposit-fastpayin",
+                "v1",
+                "detail"
+              ],
+              "query": [
+                {
+                  "key": "externalUserId",
+                  "value": "68c80b21-ffde-4d02-afa0-6765afc48e36"
+                },
+                {
+                  "key": "orderRef",
+                  "value": "fpi-order-ref-001"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "ping",
+      "item": [
+        {
+          "name": "ping",
+          "id": "6dbff558-413b-4de6-b7ac-c309eb4a8fcf",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{SIGNATURE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{timestamp}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{nonce}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/ping/v1",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "ping",
+                "v1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "deprecated",
+      "item": [
+        {
+          "name": "guidance-url(URL-apply)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{SIGNATURE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{timestamp}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{nonce}}",
+                "type": "text"
+              },
+              {
+                "key": "",
+                "value": "",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"action\":\"KYC_GUIDE\", \n    \"externalUserId\": \"442e0a33-0a31-40b5-ae64-7b9d562faa1f\",\n    \"successRedirectUrl\":\"https://www.baidu.com\",\n    \"errorRedirectUrl\":\"https://www.google.com\",\n    \"cardMantissa\":\"1111\",\n    \"language\":\"en\",\n    \"userAgent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/redirect/v1/guidance-link",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "redirect",
+                "v1",
+                "guidance-link"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "card-list(废弃)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{SIGNATURE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{timestamp}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{nonce}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{host}}/card/v1/list",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "card",
+                "v1",
+                "list"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "card-detail",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{SIGNATURE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{timestamp}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{nonce}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{host}}/card/v1/detail?externalUserId=68c80b21-ffde-4d02-afa0-6765afc48e36&cardMantissa=5187",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "card",
+                "v1",
+                "detail"
+              ],
+              "query": [
+                {
+                  "key": "externalUserId",
+                  "value": "68c80b21-ffde-4d02-afa0-6765afc48e36"
+                },
+                {
+                  "key": "cardMantissa",
+                  "value": "5187"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "card-detail-v2",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{SIGNATURE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{timestamp}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{nonce}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{host}}/card/v2/detail?externalUserId=68c80b21-ffde-4d02-afa0-6765afc48e36&cardId=4801387990654459905",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "card",
+                "v2",
+                "detail"
+              ],
+              "query": [
+                {
+                  "key": "externalUserId",
+                  "value": "68c80b21-ffde-4d02-afa0-6765afc48e36"
+                },
+                {
+                  "key": "cardId",
+                  "value": "4801387990654459905",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "card-block",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{SIGNATURE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{timestamp}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{nonce}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"externalUserId\":\"fafb3568-ac65-4b05-ae5f-c0d32dcdc6d3\",\n    \"block\":true,\n    \"cardMantissa\":\"0583\",\n    \"smsCode\":\"111111\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/card/v1/block",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "card",
+                "v1",
+                "block"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "card-transactions(不推荐使用)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{SIGNATURE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{timestamp}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{nonce}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"externalUserId\":\"68c80b21-ffde-4d02-afa0-6765afc48e36\",\n    \"cardMantissa\":\"5187\",\n    \"page\":\"1\",\n    \"size\":\"10\"\n    }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/card/v1/transactions",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "card",
+                "v1",
+                "transactions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "card-statements",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/card/v1/statements?externalUserId=68c80b21-ffde-4d02-afa0-6765afc48e36&page=1&rows=100",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "card",
+                "v1",
+                "statements"
+              ],
+              "query": [
+                {
+                  "key": "externalUserId",
+                  "value": "68c80b21-ffde-4d02-afa0-6765afc48e36"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "rows",
+                  "value": "100"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "card-statements-detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/card/v1/statements/detail?externalUserId=68c80b21-ffde-4d02-afa0-6765afc48e36&page=1&rows=100&statementId=NO_POSTED",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "card",
+                "v1",
+                "statements",
+                "detail"
+              ],
+              "query": [
+                {
+                  "key": "externalUserId",
+                  "value": "68c80b21-ffde-4d02-afa0-6765afc48e36"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "rows",
+                  "value": "100"
+                },
+                {
+                  "key": "statementId",
+                  "value": "NO_POSTED"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "physical-shipping-info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/card/v1/physical-shipping-info?externalUserId=b85791a1-a518-4e44-b7f5-d5e01ec6ffed&cardMantissa=3596",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "card",
+                "v1",
+                "physical-shipping-info"
+              ],
+              "query": [
+                {
+                  "key": "externalUserId",
+                  "value": "b85791a1-a518-4e44-b7f5-d5e01ec6ffed"
+                },
+                {
+                  "key": "cardMantissa",
+                  "value": "3596"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "coin-list(废弃)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{SIGNATURE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{timestamp}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{nonce}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{host}}/crypto/v1/network-coin?type=DEPOSIT",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "crypto",
+                "v1",
+                "network-coin"
+              ],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "DEPOSIT"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deposit-address-v1（废弃）",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{SIGNATURE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{timestamp}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{nonce}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{host}}/crypto/v1/deposit-address?network=TRON&coin=USDC&externalUserId=46438c1a-3bec-464d-93ca-c69699b54e8e",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "crypto",
+                "v1",
+                "deposit-address"
+              ],
+              "query": [
+                {
+                  "key": "network",
+                  "value": "TRON"
+                },
+                {
+                  "key": "coin",
+                  "value": "USDC"
+                },
+                {
+                  "key": "externalUserId",
+                  "value": "46438c1a-3bec-464d-93ca-c69699b54e8e"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "fund-auth",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"externalUserId\": \"442e0a33-0a31-40b5-ae64-7b9d562faa1f\",\n    \"cardMantissa\": \"2453\",\n    \"authType\": \"EXPEND\",\n    \"amount\": \"10.5\",\n    \"currency\": \"USD\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/simulation/v1/fund-auth",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "simulation",
+                "v1",
+                "fund-auth"
               ]
             }
           },

@@ -670,6 +670,321 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "list card",
+          "id": "5dcca5d3-d0f9-42d9-af07-5ec2943f58fb",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{api-key}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{X-TIMESTAMP}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{X-DAPI-NONCE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{X-SIGNATURE}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{open-api-host}}/open-api/card/v1/list?customerId=4879846599637290752",
+              "host": [
+                "{{open-api-host}}"
+              ],
+              "path": [
+                "open-api",
+                "card",
+                "v1",
+                "list"
+              ],
+              "query": [
+                {
+                  "key": "customerId",
+                  "value": "4879846599637290752"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "reset pin",
+          "id": "8d44bb75-bcc4-446d-b34d-ff1347ce6143",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{api-key}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{X-TIMESTAMP}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{X-DAPI-NONCE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{X-SIGNATURE}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"cardId\": \"4591298458535677185\",\n    \"encryptedExpireDate\": \"<AES-GCM encrypted MMYY>\",\n    \"encryptedCvv2\": \"<AES-GCM encrypted CVV2>\",\n    \"encryptedPanLast4\": \"<AES-GCM encrypted PAN last 4>\",\n    \"encryptedNewPin\": \"<AES-GCM encrypted new PIN>\",\n    \"iv\": \"<iv>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{open-api-host}}/open-api/card/v1/reset-pin",
+              "host": [
+                "{{open-api-host}}"
+              ],
+              "path": [
+                "open-api",
+                "card",
+                "v1",
+                "reset-pin"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "digital wallet ticket",
+          "id": "0a55052b-eae7-4f67-97f0-a7e041b48620",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{api-key}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{X-TIMESTAMP}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{X-DAPI-NONCE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{X-SIGNATURE}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"cardIds\": [\n        \"4591298458535677185\"\n    ],\n    \"customerId\": \"4879846599637290752\",\n    \"originRef\": \"origin-ref-001\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{open-api-host}}/open-api/card/v1/digital-wallet-ticket",
+              "host": [
+                "{{open-api-host}}"
+              ],
+              "path": [
+                "open-api",
+                "card",
+                "v1",
+                "digital-wallet-ticket"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "digital apple pay",
+          "id": "a3afaa1f-2132-44af-bb72-cbf4cf423482",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{api-key}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{X-TIMESTAMP}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{X-DAPI-NONCE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{X-SIGNATURE}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"cardId\": \"4591298458535677185\",\n    \"applePublicCertificates\": [\n        \"<base64 leaf cert>\",\n        \"<base64 sub-CA cert>\"\n    ],\n    \"appleNonce\": \"<base64 nonce>\",\n    \"appleNonceSignature\": \"<base64 nonce signature>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{open-api-host}}/open-api/card/v1/digital-apple-pay",
+              "host": [
+                "{{open-api-host}}"
+              ],
+              "path": [
+                "open-api",
+                "card",
+                "v1",
+                "digital-apple-pay"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "digital google pay",
+          "id": "a59412da-d078-4fd4-aec4-78c950437f30",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{api-key}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{X-TIMESTAMP}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{X-DAPI-NONCE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{X-SIGNATURE}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"cardId\": \"4591298458535677185\",\n    \"clientCustomerId\": \"<google wallet account id>\",\n    \"deviceId\": \"<stable hardware id>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{open-api-host}}/open-api/card/v1/digital-google-pay",
+              "host": [
+                "{{open-api-host}}"
+              ],
+              "path": [
+                "open-api",
+                "card",
+                "v1",
+                "digital-google-pay"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "tokenization list",
+          "id": "3245c988-d097-4e45-ab70-b4335c972288",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{api-key}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{X-TIMESTAMP}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{X-DAPI-NONCE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{X-SIGNATURE}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"cardId\": \"4591298458535677185\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{open-api-host}}/open-api/card/v1/tokenization-list",
+              "host": [
+                "{{open-api-host}}"
+              ],
+              "path": [
+                "open-api",
+                "card",
+                "v1",
+                "tokenization-list"
+              ]
+            }
+          },
+          "response": []
         }
       ],
       "id": "1aa605c4-2865-44b1-8866-496dac428713"
@@ -903,66 +1218,6 @@
       "name": "enterprise",
       "item": [
         {
-          "name": "query enterprise balance",
-          "id": "1c50f87c-397a-4bc0-a7d8-8834faa3f21e",
-          "protocolProfileBehavior": {
-            "disableBodyPruning": true
-          },
-          "request": {
-            "method": "GET",
-            "header": [
-              {
-                "key": "X-DAPI-API-KEY",
-                "value": "{{api-key}}",
-                "type": "text"
-              },
-              {
-                "key": "X-DAPI-TIMESTAMP",
-                "value": "{{X-TIMESTAMP}}",
-                "type": "text"
-              },
-              {
-                "key": "X-DAPI-NONCE",
-                "value": "{{X-DAPI-NONCE}}",
-                "type": "text"
-              },
-              {
-                "key": "X-DAPI-SIGN",
-                "value": "{{X-SIGNATURE}}",
-                "type": "text"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{open-api-host}}/open-api/enterprise/v1/enterprise-balance?currency=702",
-              "host": [
-                "{{open-api-host}}"
-              ],
-              "path": [
-                "open-api",
-                "enterprise",
-                "v1",
-                "enterprise-balance"
-              ],
-              "query": [
-                {
-                  "key": "currency",
-                  "value": "702"
-                }
-              ]
-            }
-          },
-          "response": []
-        },
-        {
           "name": "get settlement file url",
           "id": "f61af94f-0307-455c-b85c-fef1e6ba7ad6",
           "protocolProfileBehavior": {
@@ -1020,6 +1275,194 @@
                 {
                   "key": "fileDate",
                   "value": "20250812"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "query enterprise balance v2",
+          "id": "bccaab11-29d1-457c-a2b9-312f21c3b886",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{api-key}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{X-TIMESTAMP}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{X-DAPI-NONCE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{X-SIGNATURE}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{open-api-host}}/open-api/enterprise/v2/enterprise-balance?cardProfileId=4538749501943027969",
+              "host": [
+                "{{open-api-host}}"
+              ],
+              "path": [
+                "open-api",
+                "enterprise",
+                "v2",
+                "enterprise-balance"
+              ],
+              "query": [
+                {
+                  "key": "cardProfileId",
+                  "value": "4538749501943027969"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "query enterprise balance record",
+          "id": "531d12a8-0679-423f-9def-89526ac7bb95",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{api-key}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{X-TIMESTAMP}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{X-DAPI-NONCE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{X-SIGNATURE}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{open-api-host}}/open-api/enterprise/v1/enterprise-balance-record?currency=840&page=1&pageSize=10",
+              "host": [
+                "{{open-api-host}}"
+              ],
+              "path": [
+                "open-api",
+                "enterprise",
+                "v1",
+                "enterprise-balance-record"
+              ],
+              "query": [
+                {
+                  "key": "currency",
+                  "value": "840"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get authorisation detail",
+          "id": "b5c4532e-1281-404e-ae46-4a981bc139ce",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{api-key}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{X-TIMESTAMP}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{X-DAPI-NONCE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{X-SIGNATURE}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{open-api-host}}/open-api/enterprise/v1/authorisation-detail?authId=%3CauthId%3E",
+              "host": [
+                "{{open-api-host}}"
+              ],
+              "path": [
+                "open-api",
+                "enterprise",
+                "v1",
+                "authorisation-detail"
+              ],
+              "query": [
+                {
+                  "key": "authId",
+                  "value": "<authId>"
                 }
               ]
             }
@@ -1393,6 +1836,223 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "query sms code",
+          "id": "c40aa986-b3de-4dc1-beb1-d1f11bf951db",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{api-key}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{X-TIMESTAMP}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{X-DAPI-NONCE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{X-SIGNATURE}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{open-api-host}}/open-api/simulation/v1/query-sms-code?action=CARD_DETAIL&customerId=4879846599637290752",
+              "host": [
+                "{{open-api-host}}"
+              ],
+              "path": [
+                "open-api",
+                "simulation",
+                "v1",
+                "query-sms-code"
+              ],
+              "query": [
+                {
+                  "key": "action",
+                  "value": "CARD_DETAIL"
+                },
+                {
+                  "key": "customerId",
+                  "value": "4879846599637290752"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update card status",
+          "id": "d0597e36-d24b-47cc-a9d3-71eeba22a265",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{api-key}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{X-TIMESTAMP}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{X-DAPI-NONCE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{X-SIGNATURE}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"cardId\": \"4591298458535677185\",\n    \"status\": \"FROZEN\",\n    \"statusReason\": \"COMPLIANCE_REVIEW\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{open-api-host}}/open-api/simulation/v1/update-card-status",
+              "host": [
+                "{{open-api-host}}"
+              ],
+              "path": [
+                "open-api",
+                "simulation",
+                "v1",
+                "update-card-status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "create 3ds challenge",
+          "id": "825b9388-2e57-4911-9527-f0f0cb1225cb",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{api-key}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{X-TIMESTAMP}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{X-DAPI-NONCE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{X-SIGNATURE}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"cardId\": \"4591298458535677185\",\n    \"challengeMethodType\": \"SMS_OTP\",\n    \"currency\": \"840\",\n    \"amount\": 10.0,\n    \"merchantCountry\": \"USA\",\n    \"mcc\": \"5411\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{open-api-host}}/open-api/simulation/v1/create-3ds-challenge",
+              "host": [
+                "{{open-api-host}}"
+              ],
+              "path": [
+                "open-api",
+                "simulation",
+                "v1",
+                "create-3ds-challenge"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "submit 3ds otp",
+          "id": "56be571b-34f8-47a7-b946-262862401926",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{api-key}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{X-TIMESTAMP}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{X-DAPI-NONCE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{X-SIGNATURE}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"challengeId\": \"<challengeId from create 3ds challenge>\",\n    \"otpPasscode\": \"<AES-GCM encrypted OTP>\",\n    \"iv\": \"<iv>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{open-api-host}}/open-api/simulation/v1/submit-3ds-otp",
+              "host": [
+                "{{open-api-host}}"
+              ],
+              "path": [
+                "open-api",
+                "simulation",
+                "v1",
+                "submit-3ds-otp"
+              ]
+            }
+          },
+          "response": []
         }
       ],
       "id": "a0995d9b-aff9-4993-9f12-41a2cc7467f1"
@@ -1681,6 +2341,71 @@
                 {
                   "key": "cardOrderId",
                   "value": "4648341259241665024"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "deprecated",
+      "item": [
+        {
+          "name": "query enterprise balance",
+          "id": "1c50f87c-397a-4bc0-a7d8-8834faa3f21e",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{api-key}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{X-TIMESTAMP}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{X-DAPI-NONCE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{X-SIGNATURE}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{open-api-host}}/open-api/enterprise/v1/enterprise-balance?currency=702",
+              "host": [
+                "{{open-api-host}}"
+              ],
+              "path": [
+                "open-api",
+                "enterprise",
+                "v1",
+                "enterprise-balance"
+              ],
+              "query": [
+                {
+                  "key": "currency",
+                  "value": "702"
                 }
               ]
             }
