@@ -1,5 +1,51 @@
 ## Change Logs
 
+# 20261202
+__Captcha__
+
+- POST /captcha/v1/send-email-code
+
+__KycTicket__
+
+- POST /kyc-ticket/v1/apply-kyc
+- POST /kyc-ticket/v1/apply-kyc-h5
+- GET /kyc-ticket/v1/detail
+
+__Card__
+
+- GET /card/v3/detail
+- GET /card/v1/apply-list
+- GET /card/v1/virtual-card/detail
+
+__FastPayIn__
+
+- GET /open-api-decard/deposit-fastpayin/v1/wallet-list
+- POST /open-api-decard/deposit-fastpayin/v1/create
+- GET /open-api-decard/deposit-fastpayin/v1/detail
+
+__FinCon__
+
+- POST /financial-connection/v1/query-bank-transfer-list
+- POST /financial-connection/v1/withdraw: add required field fundMode to example
+
+__QrPay__
+
+- POST /qrpay/v1/submit-extra-info
+
+__Simulation__
+
+- POST /simulation/v1/generate-kyc-token
+- POST /open-api-decard/simulation/v1/query-code
+
+__Ping__
+
+- GET /ping/v1
+
+__Other__
+
+- GET /account/v2/kyc-status: use {{host}} instead of hard-coded host
+- Move legacy / deprecated requests into the deprecated folder
+
 # 20260805
 __Simulation__
 

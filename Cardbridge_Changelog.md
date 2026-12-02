@@ -1,5 +1,32 @@
 ## Change Logs
 
+# 20261202
+__Card__
+
+- GET /open-api/card/v1/list
+- POST /open-api/card/v1/reset-pin
+- POST /open-api/card/v1/digital-wallet-ticket
+- POST /open-api/card/v1/digital-apple-pay
+- POST /open-api/card/v1/digital-google-pay
+- POST /open-api/card/v1/tokenization-list
+
+__Enterprise__
+
+- GET /open-api/enterprise/v2/enterprise-balance
+- GET /open-api/enterprise/v1/enterprise-balance-record
+- GET /open-api/enterprise/v1/authorisation-detail
+
+__Simulation__
+
+- GET /open-api/simulation/v1/query-sms-code
+- POST /open-api/simulation/v1/update-card-status
+- POST /open-api/simulation/v1/create-3ds-challenge
+- POST /open-api/simulation/v1/submit-3ds-otp
+
+__Other__
+
+- Move GET /open-api/enterprise/v1/enterprise-balance (replaced by v2) into the deprecated folder
+
 # 20260805
 __KYC__
 
