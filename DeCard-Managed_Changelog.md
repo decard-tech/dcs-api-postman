@@ -5,8 +5,7 @@ __Payload encryption (JWE)__
 
 - The collection pre-request script encrypts `encryptedData` automatically: write it as a plain JSON object, and the script queries the DCS public key, encrypts the object and signs the request
 - Requires a Postman version with Web Crypto support (tested with the runtime of 11.69.6). On older versions, requests with `encryptedData` are not sent; other requests are not affected
-- The environments point to the sandbox by default. Fill in your own API Key and Secret Key
-- Replace the sample IDs, references and contact details in the requests with placeholders
+- Replace the sample values in the requests with placeholders, and describe special formats in `//` comments, which the pre-request script removes before sending
 
 __Upgraded to v2__
 

@@ -36,7 +36,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"profileId\": \"YOUR_PROFILE_ID\",\n    \"cardOrderRef\": \"order-{{$timestamp}}\",\n    \"cardApplyMode\": \"COMPLETE\",\n    \"encryptedData\": {\n        \"customerInfo\": {\n            \"phoneCountryCode\": \"SG\",\n            \"phone\": \"+6591234567\",\n            \"email\": \"user@example.com\",\n            \"customerRef\": \"cust-{{$timestamp}}\"\n        },\n        \"kycInfo\": {\n            \"sumsubShareToken\": \"<Sumsub share token>\",\n            \"employmentStatus\": \"EMPLOYED\",\n            \"employerName\": \"Acme Pte Ltd\",\n            \"employmentJobIndustry\": \"INFORMATION\",\n            \"occupation\": \"IT_CONSULTANT\",\n            \"jobSeniority\": \"EXECUTIVE\",\n            \"purposeOfAccount\": \"DAILY_SPENDING\",\n            \"sourceOfFunds\": \"OWN_BANK_ACCOUNT\",\n            \"sourceOfFundsCountry\": \"SG\",\n            \"sourceOfWealth\": \"EMPLOYMENT\"\n        }\n    }\n}",
+              "raw": "{\n    \"profileId\": \"YOUR_PROFILE_ID\",\n    \"cardOrderRef\": \"order-{{$timestamp}}\",\n    \"cardApplyMode\": \"COMPLETE\",  // Existing integrations only\n    \"encryptedData\": {\n        \"customerInfo\": {\n            \"phoneCountryCode\": \"SG\",  // ISO 3166-1 alpha-2, e.g. SG, not the dialing code\n            \"phone\": \"YOUR_PHONE\",  // With + and country code, e.g. +6591234567\n            \"email\": \"YOUR_EMAIL\",\n            \"customerRef\": \"cust-{{$timestamp}}\"\n        },\n        \"kycInfo\": {\n            \"sumsubShareToken\": \"YOUR_SUMSUB_SHARE_TOKEN\",\n            \"employmentStatus\": \"EMPLOYED\",  // EMPLOYED / BUSINESS_OWNER / SELF_EMPLOYED / UNEMPLOYED / PENSIONER / STUDENT\n            \"employerName\": \"YOUR_EMPLOYER_NAME\",  // Required when employmentStatus is EMPLOYED\n            \"employmentJobIndustry\": \"INFORMATION\",\n            \"occupation\": \"IT_CONSULTANT\",\n            \"jobSeniority\": \"EXECUTIVE\",\n            \"purposeOfAccount\": \"DAILY_SPENDING\",\n            \"sourceOfFunds\": \"OWN_BANK_ACCOUNT\",\n            \"sourceOfFundsCountry\": \"SG\",  // ISO 3166-1 alpha-2, e.g. SG\n            \"sourceOfWealth\": \"EMPLOYMENT\"\n        }\n    }\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -87,7 +87,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"cardOrderRef\": \"YOUR_CARD_ORDER_REF\",\n    \"replaceCardId\": \"YOUR_REPLACE_CARD_ID\",\n    \"virtualToPhysicalInfo\": {\n        \"postalCode\": \"542317\",\n        \"address\": \"307B Anchirvale road\",\n        \"address2\": \"#01-200\",\n        \"address3\": \"Anchirvale Place\",\n        \"address4\": \"Anchirvale Place\",\n        \"address5\": \"Anchirvale Place\",\n        \"countryCode\": \"SG\",\n        \"city\": \"Singapore City\",\n        \"province\": \"Singapore City\",\n        \"embossingName\": \"lee\",\n        \"cardLayoutCode\": \"MGEBP\",\n        \"needShippingInfo\": true,\n        \"mailMobileCode\": \"SG\",\n        \"mailMobile\": \"91159519\"\n    }\n}",
+              "raw": "{\n    \"cardOrderRef\": \"YOUR_CARD_ORDER_REF\",\n    \"replaceCardId\": \"YOUR_REPLACE_CARD_ID\",\n    \"virtualToPhysicalInfo\": {\n        \"postalCode\": \"YOUR_POSTAL_CODE\",\n        \"address\": \"YOUR_ADDRESS\",\n        \"address2\": \"YOUR_ADDRESS2\",\n        \"address3\": \"YOUR_ADDRESS3\",\n        \"address4\": \"YOUR_ADDRESS4\",\n        \"address5\": \"YOUR_ADDRESS5\",\n        \"countryCode\": \"SG\",  // ISO 3166-1 alpha-2, e.g. SG\n        \"city\": \"YOUR_CITY\",\n        \"province\": \"YOUR_PROVINCE\",\n        \"embossingName\": \"YOUR_EMBOSSING_NAME\",\n        \"cardLayoutCode\": \"YOUR_CARD_LAYOUT_CODE\",\n        \"needShippingInfo\": true,\n        \"mailMobileCode\": \"SG\",  // ISO 3166-1 alpha-2, e.g. SG, not the dialing code\n        \"mailMobile\": \"YOUR_MAIL_MOBILE\"  // Without country code, e.g. 91234567\n    }\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -321,7 +321,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"cardId\":\"YOUR_CARD_ID\",\n    \"freeze\": false,\n    \"freezeReason\":\"USER_FREEZE\"\n}",
+              "raw": "{\n    \"cardId\": \"YOUR_CARD_ID\",\n    \"freeze\": false,\n    \"freezeReason\": \"USER_FREEZE\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -372,7 +372,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"cardId\":\"YOUR_CARD_ID\",\n    \"invalidateReason\": \"CARD_STOLEN\"\n}",
+              "raw": "{\n    \"cardId\": \"YOUR_CARD_ID\",\n    \"invalidateReason\": \"CARD_STOLEN\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -586,7 +586,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"cardId\": \"YOUR_CARD_ID\",\n    \"customerId\": \"YOUR_CUSTOMER_ID\",\n    \"type\": \"1\",\n    \"language\": \"zh\",\n    \"theme\": \"default\",\n    \"mode\": \"dark\",\n    \"backgroundMode\": \"opaque\",\n    \"deviceId\": \"device-abc-123\",\n    \"userAgent\": \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36\"\n}",
+              "raw": "{\n    \"cardId\": \"YOUR_CARD_ID\",\n    \"customerId\": \"YOUR_CUSTOMER_ID\",\n    \"type\": \"1\",\n    \"language\": \"zh\",\n    \"theme\": \"default\",\n    \"mode\": \"dark\",\n    \"backgroundMode\": \"opaque\",\n    \"deviceId\": \"YOUR_DEVICE_ID\",\n    \"userAgent\": \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -757,7 +757,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"cardId\": \"YOUR_CARD_ID\",\n    \"encryptedData\": {\n        \"panLast4\": \"<last 4 digits of the card number>\",\n        \"cvv2\": \"<CVV2>\",\n        \"expireDate\": \"<mm/yy>\",\n        \"newPin\": \"<4-digit PIN>\"\n    }\n}",
+              "raw": "{\n    \"cardId\": \"YOUR_CARD_ID\",\n    \"encryptedData\": {\n        \"panLast4\": \"YOUR_PAN_LAST4\",  // Last 4 digits of the card number\n        \"cvv2\": \"YOUR_CVV2\",\n        \"expireDate\": \"YOUR_EXPIRE_DATE\",  // mm/yy, e.g. 12/30\n        \"newPin\": \"YOUR_NEW_PIN\"  // 4 digits\n    }\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -808,7 +808,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"cardIds\": [\n        \"4591298458535677185\"\n    ],\n    \"customerId\": \"YOUR_CUSTOMER_ID\",\n    \"originRef\": \"origin-ref-001\"\n}",
+              "raw": "{\n    \"cardIds\": [\n        \"YOUR_CARD_ID\"\n    ],\n    \"customerId\": \"YOUR_CUSTOMER_ID\",\n    \"originRef\": \"YOUR_ORIGIN_REF\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -859,7 +859,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"cardId\": \"YOUR_CARD_ID\",\n    \"applePublicCertificates\": [\n        \"<base64 leaf cert>\",\n        \"<base64 sub-CA cert>\"\n    ],\n    \"appleNonce\": \"<base64 nonce>\",\n    \"appleNonceSignature\": \"<base64 nonce signature>\"\n}",
+              "raw": "{\n    \"cardId\": \"YOUR_CARD_ID\",\n    \"applePublicCertificates\": [\n        \"YOUR_APPLE_PUBLIC_CERTIFICATE\"\n    ],\n    \"appleNonce\": \"YOUR_APPLE_NONCE\",\n    \"appleNonceSignature\": \"YOUR_APPLE_NONCE_SIGNATURE\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -910,7 +910,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"cardId\": \"YOUR_CARD_ID\",\n    \"clientCustomerId\": \"<google wallet account id>\",\n    \"deviceId\": \"<stable hardware id>\"\n}",
+              "raw": "{\n    \"cardId\": \"YOUR_CARD_ID\",\n    \"clientCustomerId\": \"YOUR_CLIENT_CUSTOMER_ID\",\n    \"deviceId\": \"YOUR_DEVICE_ID\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1018,7 +1018,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"challengeId\":\"YOUR_CHALLENGE_ID\",\n    \"approveStatus\":\"APPROVE\"\n}",
+              "raw": "{\n    \"challengeId\": \"YOUR_CHALLENGE_ID\",\n    \"approveStatus\": \"APPROVE\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1075,7 +1075,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"fileNames\":[\"4527539408912732928.pdf\"],\n    \"businessType\":\"CREATE_CARD_EDD\"\n}",
+              "raw": "{\n    \"fileNames\": [\n        \"YOUR_FILE_NAME\"\n    ],\n    \"businessType\": \"CREATE_CARD_EDD\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1186,7 +1186,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"ticketType\": \"CREATE_CARD_EDD\",\n  \"ticketRef\": \"YOUR_TICKET_REF\",\n  \"businessType\": \"CARD_ORDER_ID\",\n  \"businessId\": \"YOUR_BUSINESS_ID\",\n  \"eddSowSalary\": {\n    \"employerName\": \"string\",\n    \"jobTitle\": \"string\",\n    \"annualIncome\": \"string\",\n    \"docUrls\": [\n      {\n        \"fileName\": \"string\",\n        \"filePath\": \"string\"\n      }\n    ]\n  },\n  \"eddSowBizRevenue\": {\n    \"businessName\": \"string\",\n    \"natureOfBusiness\": \"string\",\n    \"annualRevenue\": \"string\",\n    \"docUrls\": [\n      {\n        \"fileName\": \"string\",\n        \"filePath\": \"string\"\n      }\n    ]\n  },\n  \"eddSowGift\": {\n    \"contributorName\": \"string\",\n    \"relationshipToYou\": \"string\",\n    \"contributorSourceOfWealth\": \"string\",\n    \"estimatedNetWorth\": \"string\",\n    \"typeOfAssets\": \"string\",\n    \"yearAssetsReceived\": \"string\",\n    \"recurringGifts\": {\n      \"frequencyPerPayment\": \"string\",\n      \"amountPerPayment\": \"string\",\n      \"numberOfYears\": \"string\"\n    },\n    \"docUrls\": [\n      {\n        \"fileName\": \"string\",\n        \"filePath\": \"string\"\n      }\n    ]\n  },\n  \"eddSowInheritance\": {\n    \"deceasedName\": \"string\",\n    \"relationshipToYou\": \"string\",\n    \"yearInherited\": \"string\",\n    \"approximateValue\": \"string\",\n    \"typeOfAssets\": \"string\",\n    \"docUrls\": [\n      {\n        \"fileName\": \"string\",\n        \"filePath\": \"string\"\n      }\n    ]\n  },\n  \"eddSowInvest\": {\n    \"typeOfInvestment\": \"string\",\n    \"approximateValue\": \"string\",\n    \"docUrls\": [\n      {\n        \"fileName\": \"string\",\n        \"filePath\": \"string\"\n      }\n    ]\n  },\n  \"eddSowOther\": {\n    \"description\": \"string\",\n    \"docUrls\": [\n      {\n        \"fileName\": \"string\",\n        \"filePath\": \"string\"\n      }\n    ]\n  },\n  \"eddSofSaving\": {\n    \"employerName\": \"string\",\n    \"jobTitle\": \"string\",\n    \"annualIncome\": \"string\",\n    \"docUrls\": [\n      {\n        \"fileName\": \"string\",\n        \"filePath\": \"string\"\n      }\n    ]\n  },\n  \"eddSofSale\": {\n    \"docUrls\": [\n      {\n        \"fileName\": \"string\",\n        \"filePath\": \"string\"\n      }\n    ]\n  },\n  \"eddSofBizRevenue\": {\n    \"businessName\": \"string\",\n    \"natureOfBusiness\": \"string\",\n    \"annualRevenue\": \"string\",\n    \"docUrls\": [\n      {\n        \"fileName\": \"string\",\n        \"filePath\": \"string\"\n      }\n    ]\n  },\n  \"eddSofCrypto\": {\n    \"platform\": \"string\",\n    \"holdingType\": \"string\",\n    \"docUrls\": [\n      {\n        \"fileName\": \"string\",\n        \"filePath\": \"string\"\n      }\n    ]\n  },\n  \"eddSofInvest\": {\n    \"typeOfInvestment\": \"string\",\n    \"approximateValue\": \"string\",\n    \"docUrls\": [\n      {\n        \"fileName\": \"string\",\n        \"filePath\": \"string\"\n      }\n    ]\n  },\n  \"eddSofOther\": {\n    \"description\": \"string\",\n    \"docUrls\": [\n      {\n        \"fileName\": \"string\",\n        \"filePath\": \"string\"\n      }\n    ]\n  }\n}",
+              "raw": "{\n    \"ticketType\": \"CREATE_CARD_EDD\",\n    \"ticketRef\": \"YOUR_TICKET_REF\",\n    \"businessType\": \"CARD_ORDER_ID\",\n    \"businessId\": \"YOUR_BUSINESS_ID\",\n    \"eddSowSalary\": {\n        \"employerName\": \"YOUR_EMPLOYER_NAME\",\n        \"jobTitle\": \"YOUR_JOB_TITLE\",\n        \"annualIncome\": \"YOUR_ANNUAL_INCOME\",\n        \"docUrls\": [\n            {\n                \"fileName\": \"YOUR_FILE_NAME\",\n                \"filePath\": \"YOUR_OBJECT_KEY\"\n            }\n        ]\n    },\n    \"eddSowBizRevenue\": {\n        \"businessName\": \"YOUR_BUSINESS_NAME\",\n        \"natureOfBusiness\": \"YOUR_NATURE_OF_BUSINESS\",\n        \"annualRevenue\": \"YOUR_ANNUAL_REVENUE\",\n        \"docUrls\": [\n            {\n                \"fileName\": \"YOUR_FILE_NAME\",\n                \"filePath\": \"YOUR_OBJECT_KEY\"\n            }\n        ]\n    },\n    \"eddSowGift\": {\n        \"contributorName\": \"YOUR_CONTRIBUTOR_NAME\",\n        \"relationshipToYou\": \"YOUR_RELATIONSHIP_TO_YOU\",\n        \"contributorSourceOfWealth\": \"YOUR_CONTRIBUTOR_SOURCE_OF_WEALTH\",\n        \"estimatedNetWorth\": \"YOUR_ESTIMATED_NET_WORTH\",\n        \"typeOfAssets\": \"YOUR_TYPE_OF_ASSETS\",\n        \"yearAssetsReceived\": \"YOUR_YEAR_ASSETS_RECEIVED\",\n        \"recurringGifts\": {\n            \"frequencyPerPayment\": \"YOUR_FREQUENCY_PER_PAYMENT\",\n            \"amountPerPayment\": \"YOUR_AMOUNT_PER_PAYMENT\",\n            \"numberOfYears\": \"YOUR_NUMBER_OF_YEARS\"\n        },\n        \"docUrls\": [\n            {\n                \"fileName\": \"YOUR_FILE_NAME\",\n                \"filePath\": \"YOUR_OBJECT_KEY\"\n            }\n        ]\n    },\n    \"eddSowInheritance\": {\n        \"deceasedName\": \"YOUR_DECEASED_NAME\",\n        \"relationshipToYou\": \"YOUR_RELATIONSHIP_TO_YOU\",\n        \"yearInherited\": \"YOUR_YEAR_INHERITED\",\n        \"approximateValue\": \"YOUR_APPROXIMATE_VALUE\",\n        \"typeOfAssets\": \"YOUR_TYPE_OF_ASSETS\",\n        \"docUrls\": [\n            {\n                \"fileName\": \"YOUR_FILE_NAME\",\n                \"filePath\": \"YOUR_OBJECT_KEY\"\n            }\n        ]\n    },\n    \"eddSowInvest\": {\n        \"typeOfInvestment\": \"YOUR_TYPE_OF_INVESTMENT\",\n        \"approximateValue\": \"YOUR_APPROXIMATE_VALUE\",\n        \"docUrls\": [\n            {\n                \"fileName\": \"YOUR_FILE_NAME\",\n                \"filePath\": \"YOUR_OBJECT_KEY\"\n            }\n        ]\n    },\n    \"eddSowOther\": {\n        \"description\": \"YOUR_DESCRIPTION\",\n        \"docUrls\": [\n            {\n                \"fileName\": \"YOUR_FILE_NAME\",\n                \"filePath\": \"YOUR_OBJECT_KEY\"\n            }\n        ]\n    },\n    \"eddSofSaving\": {\n        \"employerName\": \"YOUR_EMPLOYER_NAME\",\n        \"jobTitle\": \"YOUR_JOB_TITLE\",\n        \"annualIncome\": \"YOUR_ANNUAL_INCOME\",\n        \"docUrls\": [\n            {\n                \"fileName\": \"YOUR_FILE_NAME\",\n                \"filePath\": \"YOUR_OBJECT_KEY\"\n            }\n        ]\n    },\n    \"eddSofSale\": {\n        \"docUrls\": [\n            {\n                \"fileName\": \"YOUR_FILE_NAME\",\n                \"filePath\": \"YOUR_OBJECT_KEY\"\n            }\n        ]\n    },\n    \"eddSofBizRevenue\": {\n        \"businessName\": \"YOUR_BUSINESS_NAME\",\n        \"natureOfBusiness\": \"YOUR_NATURE_OF_BUSINESS\",\n        \"annualRevenue\": \"YOUR_ANNUAL_REVENUE\",\n        \"docUrls\": [\n            {\n                \"fileName\": \"YOUR_FILE_NAME\",\n                \"filePath\": \"YOUR_OBJECT_KEY\"\n            }\n        ]\n    },\n    \"eddSofCrypto\": {\n        \"platform\": \"YOUR_PLATFORM\",\n        \"holdingType\": \"YOUR_HOLDING_TYPE\",\n        \"docUrls\": [\n            {\n                \"fileName\": \"YOUR_FILE_NAME\",\n                \"filePath\": \"YOUR_OBJECT_KEY\"\n            }\n        ]\n    },\n    \"eddSofInvest\": {\n        \"typeOfInvestment\": \"YOUR_TYPE_OF_INVESTMENT\",\n        \"approximateValue\": \"YOUR_APPROXIMATE_VALUE\",\n        \"docUrls\": [\n            {\n                \"fileName\": \"YOUR_FILE_NAME\",\n                \"filePath\": \"YOUR_OBJECT_KEY\"\n            }\n        ]\n    },\n    \"eddSofOther\": {\n        \"description\": \"YOUR_DESCRIPTION\",\n        \"docUrls\": [\n            {\n                \"fileName\": \"YOUR_FILE_NAME\",\n                \"filePath\": \"YOUR_OBJECT_KEY\"\n            }\n        ]\n    }\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1493,7 +1493,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"keyUse\": \"API\",\n    \"publicKey\": \"-----BEGIN PUBLIC KEY-----\\n<your RSA public key>\\n-----END PUBLIC KEY-----\\n\",\n    \"fingerprint\": \"<SHA-256 fingerprint of the public key, 64 hex characters>\"\n}",
+              "raw": "{\n    \"keyUse\": \"API\",  // API or WEBHOOK\n    \"publicKey\": \"YOUR_PUBLIC_KEY\",  // RSA public key in PEM format, with line breaks written as \\n\n    \"fingerprint\": \"YOUR_FINGERPRINT\"  // SHA-256 of the DER-encoded public key, 64 hex characters without colons\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1548,7 +1548,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"phoneCountryCode\": \"SG\",\n    \"customerRef\": \"cust-{{$timestamp}}\",\n    \"encryptedData\": {\n        \"phone\": \"+6591234567\",\n        \"email\": \"user@example.com\"\n    }\n}",
+              "raw": "{\n    \"phoneCountryCode\": \"SG\",  // ISO 3166-1 alpha-2, e.g. SG, not the dialing code\n    \"customerRef\": \"cust-{{$timestamp}}\",  // Letters, digits, _ and - only, up to 50 characters\n    \"encryptedData\": {\n        \"phone\": \"YOUR_PHONE\",  // With + and country code, e.g. +6591234567\n        \"email\": \"YOUR_EMAIL\"\n    }\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1577,7 +1577,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"otpSendRef\": \"otp-{{$timestamp}}\",\n    \"channel\": \"EMAIL\",\n    \"language\": \"en\",\n    \"encryptedData\": {\n        \"email\": \"user@example.com\",\n        \"otp\": \"123456\"\n    }\n}",
+              "raw": "{\n    \"otpSendRef\": \"otp-{{$timestamp}}\",\n    \"channel\": \"EMAIL\",  // SMS or EMAIL\n    \"language\": \"en\",  // en or zh\n    \"encryptedData\": {\n        \"email\": \"YOUR_EMAIL\",\n        \"otp\": \"YOUR_OTP\"  // 6 digits\n    }\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1643,7 +1643,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"kycTicketRef\": \"kyc-{{$timestamp}}\",\n    \"customerId\": \"YOUR_CUSTOMER_ID\",\n    \"identifyProofList\": [\n        {\n            \"identityProofUrl\": \"YOUR_OBJECT_KEY\",\n            \"identityProofType\": \"PASSPORT\",\n            \"identityProofSubType\": \"FRONT_SIDE\",\n            \"identityProofIssuedCountry\": \"SG\"\n        }\n    ],\n    \"addressProofList\": [\n        {\n            \"addressProofType\": \"UTILITY_BILL\",\n            \"addressProofIssuedCountry\": \"SG\",\n            \"addressProofUrl\": \"YOUR_OBJECT_KEY\"\n        }\n    ],\n    \"encryptedData\": {\n        \"kycCareerInfo\": {\n            \"employmentStatus\": \"EMPLOYED\",\n            \"employerName\": \"Acme Pte Ltd\",\n            \"employmentJobIndustry\": \"INFORMATION\",\n            \"occupation\": \"IT_CONSULTANT\",\n            \"jobSeniority\": \"EXECUTIVE\",\n            \"purposeOfAccount\": \"DAILY_SPENDING\",\n            \"sourceOfFunds\": \"OWN_BANK_ACCOUNT\",\n            \"sourceOfFundsCountry\": \"SG\",\n            \"sourceOfWealth\": \"EMPLOYMENT\"\n        }\n    }\n}",
+              "raw": "{\n    \"kycTicketRef\": \"kyc-{{$timestamp}}\",\n    \"customerId\": \"YOUR_CUSTOMER_ID\",\n    \"identifyProofList\": [\n        {\n            \"identityProofUrl\": \"YOUR_OBJECT_KEY\",  // objectKey returned by generate pre upload url\n            \"identityProofType\": \"PASSPORT\",  // ID_CARD / DRIVERS / PASSPORT\n            \"identityProofSubType\": \"FRONT_SIDE\",  // FRONT_SIDE / BACK_SIDE / EMPTY\n            \"identityProofIssuedCountry\": \"SG\"  // ISO 3166-1 alpha-2, e.g. SG\n        }\n    ],\n    \"addressProofList\": [\n        {\n            \"addressProofType\": \"UTILITY_BILL\",\n            \"addressProofIssuedCountry\": \"SG\",  // ISO 3166-1 alpha-2, e.g. SG\n            \"addressProofUrl\": \"YOUR_OBJECT_KEY\"  // objectKey returned by generate pre upload url\n        }\n    ],\n    \"encryptedData\": {\n        \"kycCareerInfo\": {\n            \"employmentStatus\": \"EMPLOYED\",  // EMPLOYED / BUSINESS_OWNER / SELF_EMPLOYED / UNEMPLOYED / PENSIONER / STUDENT\n            \"employerName\": \"YOUR_EMPLOYER_NAME\",  // Required when employmentStatus is EMPLOYED\n            \"employmentJobIndustry\": \"INFORMATION\",\n            \"occupation\": \"IT_CONSULTANT\",\n            \"jobSeniority\": \"EXECUTIVE\",\n            \"purposeOfAccount\": \"DAILY_SPENDING\",\n            \"sourceOfFunds\": \"OWN_BANK_ACCOUNT\",\n            \"sourceOfFundsCountry\": \"SG\",  // ISO 3166-1 alpha-2, e.g. SG\n            \"sourceOfWealth\": \"EMPLOYMENT\"\n        }\n    }\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1710,7 +1710,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"customerId\": \"YOUR_CUSTOMER_ID\",\n    \"kycTicketId\": \"YOUR_KYC_TICKET_ID\",\n    \"type\": \"4\",\n    \"otpStatus\": \"1\",\n    \"language\": \"zh\",\n    \"theme\": \"default\",\n    \"mode\": \"light\",\n    \"userAgent\": \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36\",\n    \"successfulRedirectUrl\": \"https://example.com\"\n}",
+              "raw": "{\n    \"customerId\": \"YOUR_CUSTOMER_ID\",\n    \"kycTicketId\": \"YOUR_KYC_TICKET_ID\",\n    \"type\": \"4\",\n    \"otpStatus\": \"1\",\n    \"language\": \"zh\",\n    \"theme\": \"default\",\n    \"mode\": \"light\",\n    \"userAgent\": \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36\",\n    \"successfulRedirectUrl\": \"YOUR_SUCCESSFUL_REDIRECT_URL\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1799,7 +1799,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"profileId\": \"YOUR_PROFILE_ID\",\n    \"cardOrderRef\": \"order-0001\",\n    \"cardApplyMode\": \"NORMAL\",\n    \"customerId\": \"YOUR_CUSTOMER_ID\",\n    \"kycTicketId\": \"YOUR_KYC_TICKET_ID\"\n}",
+              "raw": "{\n    \"profileId\": \"YOUR_PROFILE_ID\",\n    \"cardOrderRef\": \"YOUR_CARD_ORDER_REF\",\n    \"cardApplyMode\": \"NORMAL\",  // New integrations always send NORMAL\n    \"customerId\": \"YOUR_CUSTOMER_ID\",\n    \"kycTicketId\": \"YOUR_KYC_TICKET_ID\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2043,7 +2043,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"cardId\": \"YOUR_CARD_ID\",\n    \"challengeMethodType\": \"SMS_OTP\",\n    \"currency\": \"840\",\n    \"amount\": 10.0,\n    \"merchantCountry\": \"USA\",\n    \"mcc\": \"5411\"\n}",
+              "raw": "{\n    \"cardId\": \"YOUR_CARD_ID\",\n    \"challengeMethodType\": \"SMS_OTP\",  // DELEGATE_SCA_V1 / SMS_OTP / EMAIL_OTP\n    \"currency\": \"840\",  // ISO 4217 numeric code, e.g. 840\n    \"amount\": 10.0,\n    \"merchantCountry\": \"USA\",  // ISO 3166-1 alpha-3, e.g. SGP\n    \"mcc\": \"5411\"  // 4 digits\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2094,7 +2094,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"challengeId\": \"<challengeId from create 3ds challenge>\",\n    \"otpPasscode\": \"<AES-GCM encrypted OTP>\",\n    \"iv\": \"<iv>\"\n}",
+              "raw": "{\n    \"challengeId\": \"YOUR_CHALLENGE_ID\",\n    \"otpPasscode\": \"YOUR_OTP_PASSCODE\",  // AES-GCM encrypted with the Webhook Secret Key, Base64\n    \"iv\": \"YOUR_IV\"  // 12 bytes, Base64\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2151,7 +2151,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"customerId\": \"YOUR_CUSTOMER_ID\",\n    \"deviceId\": \"device-abc-123\"\n}",
+              "raw": "{\n    \"customerId\": \"YOUR_CUSTOMER_ID\",\n    \"deviceId\": \"YOUR_DEVICE_ID\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2207,7 +2207,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"businessType\": \"ADDRESS\",\n    \"kytCheckRef\": \"kyt-ref-address-001\",\n    \"customerId\": \"YOUR_CUSTOMER_ID\",\n    \"walletAddress\": \"0x1234567890abcdef\"\n}",
+              "raw": "{\n    \"businessType\": \"ADDRESS\",\n    \"kytCheckRef\": \"YOUR_KYT_CHECK_REF\",\n    \"customerId\": \"YOUR_CUSTOMER_ID\",\n    \"walletAddress\": \"YOUR_WALLET_ADDRESS\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2258,7 +2258,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"businessType\": \"TRANSACTION\",\n    \"kytCheckRef\": \"kyt-ref-tx-001\",\n    \"customerId\": \"YOUR_CUSTOMER_ID\",\n    \"transactionHash\": \"0xabcdef1234567890\",\n    \"networkCode\": \"ETH\",\n    \"asset\": \"USDT\",\n    \"direction\": \"received\",\n    \"toAddress\": \"0x1111111111111111\",\n    \"fromAddress\": \"0x2222222222222222\",\n    \"assetAmount\": 100.5,\n    \"assetAmountInUsd\": 100.5,\n    \"transactionTimestamp\": \"1723526400000\",\n    \"assetId\": \"USDT-ETH\"\n}",
+              "raw": "{\n    \"businessType\": \"TRANSACTION\",\n    \"kytCheckRef\": \"YOUR_KYT_CHECK_REF\",\n    \"customerId\": \"YOUR_CUSTOMER_ID\",\n    \"transactionHash\": \"YOUR_TRANSACTION_HASH\",\n    \"networkCode\": \"ETH\",\n    \"asset\": \"USDT\",\n    \"direction\": \"received\",\n    \"toAddress\": \"YOUR_TO_ADDRESS\",\n    \"fromAddress\": \"YOUR_FROM_ADDRESS\",\n    \"assetAmount\": 100.5,\n    \"assetAmountInUsd\": 100.5,\n    \"transactionTimestamp\": \"YOUR_TRANSACTION_TIMESTAMP\",  // Unix time in milliseconds\n    \"assetId\": \"USDT-ETH\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2503,7 +2503,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"profileId\": \"YOUR_PROFILE_ID\",\n    \"cardOrderRef\": \"YOUR_CARD_ORDER_REF\",\n    \"customerInfo\": {\n        \"phoneCountryCode\": \"SG\",\n        \"phone\": \"+6591234567\",\n        \"email\": \"user@example.com\"\n    },\n    \"kycInfo\": {\n        \"sumsubShareToken\": \"12\",\n        \"poaDocType\": \"UTILITY_BILL\",\n        \"poaDocUrlList\": [\n            \"https://example.com\"\n        ],\n        \"poaDocDate\": \"2024-01-01\",\n        \"addressLine1\": \"123 Orchard Road\",\n        \"addressLine2\": \"#04-56\",\n        \"state\": \"SH\",\n        \"city\": \"ShangHai\",\n        \"postalCode\": \"238867\",\n        \"country\": \"BG\",\n        \"employmentStatus\": \"EMPLOYED\",\n        \"employerName\": \"employerName\",\n        \"employmentJobIndustry\": \"RETAIL_TRADE\",\n        \"occupation\": \"PHYSIOTHERAPIST\",\n        \"jobSeniority\": \"DIRECTOR\",\n        \"purposeOfAccount\": \"CASH_ADVANCE_PROGRAM\",\n        \"sourceOfFunds\": \"OWN_BANK_ACCOUNT\",\n        \"sourceOfFundsCountry\": \"CN\",\n        \"sourceOfWealth\": \"EMPLOYMENT\"\n    }\n}",
+              "raw": "{\n    \"profileId\": \"YOUR_PROFILE_ID\",\n    \"cardOrderRef\": \"YOUR_CARD_ORDER_REF\",\n    \"customerInfo\": {\n        \"phoneCountryCode\": \"SG\",  // ISO 3166-1 alpha-2, e.g. SG, not the dialing code\n        \"phone\": \"YOUR_PHONE\",  // With + and country code, e.g. +6591234567\n        \"email\": \"YOUR_EMAIL\"\n    },\n    \"kycInfo\": {\n        \"sumsubShareToken\": \"YOUR_SUMSUB_SHARE_TOKEN\",\n        \"poaDocType\": \"UTILITY_BILL\",\n        \"poaDocUrlList\": [\n            \"YOUR_OBJECT_KEY\"\n        ],\n        \"poaDocDate\": \"YOUR_POA_DOC_DATE\",  // yyyy-MM-dd\n        \"addressLine1\": \"YOUR_ADDRESS_LINE1\",\n        \"addressLine2\": \"YOUR_ADDRESS_LINE2\",\n        \"state\": \"YOUR_STATE\",\n        \"city\": \"YOUR_CITY\",\n        \"postalCode\": \"YOUR_POSTAL_CODE\",\n        \"country\": \"BG\",  // ISO 3166-1 alpha-2, e.g. SG\n        \"employmentStatus\": \"EMPLOYED\",  // EMPLOYED / BUSINESS_OWNER / SELF_EMPLOYED / UNEMPLOYED / PENSIONER / STUDENT\n        \"employerName\": \"YOUR_EMPLOYER_NAME\",  // Required when employmentStatus is EMPLOYED\n        \"employmentJobIndustry\": \"RETAIL_TRADE\",\n        \"occupation\": \"PHYSIOTHERAPIST\",\n        \"jobSeniority\": \"DIRECTOR\",\n        \"purposeOfAccount\": \"CASH_ADVANCE_PROGRAM\",\n        \"sourceOfFunds\": \"OWN_BANK_ACCOUNT\",\n        \"sourceOfFundsCountry\": \"CN\",  // ISO 3166-1 alpha-2, e.g. SG\n        \"sourceOfWealth\": \"EMPLOYMENT\"\n    }\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2605,7 +2605,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"cardId\": \"YOUR_CARD_ID\",\n    \"encryptedExpireDate\": \"<AES-GCM encrypted MMYY>\",\n    \"encryptedCvv2\": \"<AES-GCM encrypted CVV2>\",\n    \"encryptedPanLast4\": \"<AES-GCM encrypted PAN last 4>\",\n    \"encryptedNewPin\": \"<AES-GCM encrypted new PIN>\",\n    \"iv\": \"<iv>\"\n}",
+              "raw": "{\n    \"cardId\": \"YOUR_CARD_ID\",\n    \"encryptedExpireDate\": \"YOUR_ENCRYPTED_EXPIRE_DATE\",  // AES-GCM encrypted, Base64\n    \"encryptedCvv2\": \"YOUR_ENCRYPTED_CVV2\",  // AES-GCM encrypted, Base64\n    \"encryptedPanLast4\": \"YOUR_ENCRYPTED_PAN_LAST4\",  // AES-GCM encrypted, Base64\n    \"encryptedNewPin\": \"YOUR_ENCRYPTED_NEW_PIN\",  // AES-GCM encrypted, Base64\n    \"iv\": \"YOUR_IV\"  // 12 bytes, Base64\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2635,7 +2635,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"phoneCountryCode\": \"SG\",\n    \"phone\": \"+6591234567\",\n    \"email\": \"user@example.com\",\n    \"customerRef\": \"YOUR_CUSTOMER_REF\"\n}",
+              "raw": "{\n    \"phoneCountryCode\": \"SG\",  // ISO 3166-1 alpha-2, e.g. SG, not the dialing code\n    \"phone\": \"YOUR_PHONE\",  // With + and country code, e.g. +6591234567\n    \"email\": \"YOUR_EMAIL\",\n    \"customerRef\": \"YOUR_CUSTOMER_REF\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2665,7 +2665,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"otpSendRef\": \"YOUR_OTP_SEND_REF\",\n    \"channel\": \"EMAIL\",\n    \"email\": \"user@example.com\",\n    \"otp\": \"444555\",\n    \"language\": \"en\"\n}",
+              "raw": "{\n    \"otpSendRef\": \"YOUR_OTP_SEND_REF\",\n    \"channel\": \"EMAIL\",  // SMS or EMAIL\n    \"email\": \"YOUR_EMAIL\",\n    \"otp\": \"YOUR_OTP\",  // 6 digits\n    \"language\": \"en\"  // en or zh\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2695,7 +2695,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"kycTicketRef\": \"YOUR_KYC_TICKET_REF\",\n    \"customerId\": \"YOUR_CUSTOMER_ID\",\n    \"identifyProofList\": [\n        {\n            \"identityProofUrl\": \"YOUR_OBJECT_KEY\",\n            \"identityProofType\": \"ID_CARD\",\n            \"identityProofSubType\": \"FRONT_SIDE\",\n            \"identityProofIssuedCountry\": \"MY\"\n        },\n        {\n            \"identityProofUrl\": \"YOUR_OBJECT_KEY\",\n            \"identityProofType\": \"ID_CARD\",\n            \"identityProofSubType\": \"FRONT_SIDE\",\n            \"identityProofIssuedCountry\": \"MY\"\n        }\n    ],\n    \"addressProofList\": [\n        {\n            \"addressProofType\": \"UTILITY_BILL\",\n            \"addressProofIssuedCountry\": \"CN\",\n            \"addressProofUrl\": \"YOUR_OBJECT_KEY\"\n        },\n        {\n            \"addressProofType\": \"UTILITY_BILL\",\n            \"addressProofIssuedCountry\": \"CN\",\n            \"addressProofUrl\": \"YOUR_OBJECT_KEY\"\n        }\n    ],\n    \"kycCareerInfo\": {\n        \"employmentStatus\": \"EMPLOYED\",\n        \"employerName\": \"LTD\",\n        \"employmentJobIndustry\": \"INFORMATION\",\n        \"occupation\": \"APPLICATION_PROGRAMMER\",\n        \"jobSeniority\": \"MANAGERIAL\",\n        \"purposeOfAccount\": \"DAILY_SPENDING\",\n        \"sourceOfFunds\": \"OWN_BANK_ACCOUNT\",\n        \"sourceOfFundsCountry\": \"SG\",\n        \"sourceOfWealth\": \"EMPLOYMENT\"\n    }\n}",
+              "raw": "{\n    \"kycTicketRef\": \"YOUR_KYC_TICKET_REF\",\n    \"customerId\": \"YOUR_CUSTOMER_ID\",\n    \"identifyProofList\": [\n        {\n            \"identityProofUrl\": \"YOUR_OBJECT_KEY\",  // objectKey returned by generate pre upload url\n            \"identityProofType\": \"ID_CARD\",  // ID_CARD / DRIVERS / PASSPORT\n            \"identityProofSubType\": \"FRONT_SIDE\",  // FRONT_SIDE / BACK_SIDE / EMPTY\n            \"identityProofIssuedCountry\": \"MY\"  // ISO 3166-1 alpha-2, e.g. SG\n        },\n        {\n            \"identityProofUrl\": \"YOUR_OBJECT_KEY\",  // objectKey returned by generate pre upload url\n            \"identityProofType\": \"ID_CARD\",  // ID_CARD / DRIVERS / PASSPORT\n            \"identityProofSubType\": \"FRONT_SIDE\",  // FRONT_SIDE / BACK_SIDE / EMPTY\n            \"identityProofIssuedCountry\": \"MY\"  // ISO 3166-1 alpha-2, e.g. SG\n        }\n    ],\n    \"addressProofList\": [\n        {\n            \"addressProofType\": \"UTILITY_BILL\",\n            \"addressProofIssuedCountry\": \"CN\",  // ISO 3166-1 alpha-2, e.g. SG\n            \"addressProofUrl\": \"YOUR_OBJECT_KEY\"  // objectKey returned by generate pre upload url\n        },\n        {\n            \"addressProofType\": \"UTILITY_BILL\",\n            \"addressProofIssuedCountry\": \"CN\",  // ISO 3166-1 alpha-2, e.g. SG\n            \"addressProofUrl\": \"YOUR_OBJECT_KEY\"  // objectKey returned by generate pre upload url\n        }\n    ],\n    \"kycCareerInfo\": {\n        \"employmentStatus\": \"EMPLOYED\",  // EMPLOYED / BUSINESS_OWNER / SELF_EMPLOYED / UNEMPLOYED / PENSIONER / STUDENT\n        \"employerName\": \"YOUR_EMPLOYER_NAME\",  // Required when employmentStatus is EMPLOYED\n        \"employmentJobIndustry\": \"INFORMATION\",\n        \"occupation\": \"APPLICATION_PROGRAMMER\",\n        \"jobSeniority\": \"MANAGERIAL\",\n        \"purposeOfAccount\": \"DAILY_SPENDING\",\n        \"sourceOfFunds\": \"OWN_BANK_ACCOUNT\",\n        \"sourceOfFundsCountry\": \"SG\",  // ISO 3166-1 alpha-2, e.g. SG\n        \"sourceOfWealth\": \"EMPLOYMENT\"\n    }\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2725,7 +2725,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"profileId\": \"YOUR_PROFILE_ID\",\n    \"cardType\": \"VIRTUAL\",\n    \"cardOrderRef\": \"YOUR_CARD_ORDER_REF\",\n    \"cardApplyMode\": \"NORMAL\",\n    \"customerId\": \"YOUR_CUSTOMER_ID\",\n    \"kycTicketId\": \"YOUR_KYC_TICKET_ID\"\n}",
+              "raw": "{\n    \"profileId\": \"YOUR_PROFILE_ID\",\n    \"cardType\": \"VIRTUAL\",\n    \"cardOrderRef\": \"YOUR_CARD_ORDER_REF\",\n    \"cardApplyMode\": \"NORMAL\",  // New integrations always send NORMAL\n    \"customerId\": \"YOUR_CUSTOMER_ID\",\n    \"kycTicketId\": \"YOUR_KYC_TICKET_ID\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2759,6 +2759,15 @@
         "packages": {},
         "requests": {},
         "exec": [
+          "// Remove // comments from the JSON body so that the signature covers the body that is actually sent",
+          "const stripComments = (text) => text.replace(/(\"(?:\\\\.|[^\"\\\\])*\")|[ \\t]*\\/\\/[^\\n]*/g, (match, string) => string || '');",
+          "if (pm.request.body && pm.request.body.raw && /^\\s*[{[]/.test(pm.request.body.raw)) {",
+          "    const cleaned = stripComments(pm.request.body.raw);",
+          "    if (cleaned !== pm.request.body.raw) {",
+          "        pm.request.body.update({ mode: 'raw', raw: cleaned, options: { raw: { language: 'json' } } });",
+          "    }",
+          "}",
+          "",
           "// ===== Payload encryption (JWE) =====",
           "// Write \"encryptedData\" in the request body as a plain JSON object. This script queries the DCS",
           "// public key, replaces the object with its ciphertext, and then the request is signed as usual.",

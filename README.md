@@ -20,13 +20,14 @@ Select your newly-added `environment` from the environment dropdown menu. On Mac
 <img width="1261" alt="image" src="https://github.com/user-attachments/assets/b64e7383-7248-4af3-a762-051974d62343">
 
 # Which collection to use
-Choose the collection and the environment with the same name:
-
-- `Partner-Managed OpenAPI`: see [Partner-Managed changelog](./Partner-Managed_Changelog.md)
-- `DeCard-Managed OpenAPI`: see [DeCard-Managed changelog](./DeCard-Managed_Changelog.md)
+| Integration model | Collection | Environment | Changelog |
+| --- | --- | --- | --- |
+| Partner-Managed | `Partner-Managed OpenAPI` | `Partner-Managed Sandbox` | [Changelog](./Partner-Managed_Changelog.md) |
+| DeCard-Managed | `DeCard-Managed OpenAPI` | `DeCard-Managed Sandbox` | [Changelog](./DeCard-Managed_Changelog.md) |
 
 # Sample values
 Values such as `YOUR_CARD_ID` in the requests are placeholders. Replace them with your own values before you send the request.
+Comments starting with `//` in the request bodies describe the format of a field. The pre-request script removes them before the request is signed and sent.
 
 # Payload encryption
 For requests with an `encryptedData` field, write the field as a plain JSON object. The collection pre-request script encrypts it before the request is sent:
