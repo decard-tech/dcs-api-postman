@@ -19,6 +19,9 @@ Select the `Environments` tab on the left, choose an environment, and set your `
 Select your newly-added `environment` from the environment dropdown menu. On Mac, this is at top right, to the left of the eye icon.
 <img width="1261" alt="image" src="https://github.com/user-attachments/assets/b64e7383-7248-4af3-a762-051974d62343">
 
+# Sample values
+Values such as `YOUR_CARD_ID` in the requests are placeholders. Replace them with your own values before you send the request.
+
 # Payload encryption
 For requests with an `encryptedData` field, write the field as a plain JSON object. The collection pre-request script encrypts it before the request is sent:
 
