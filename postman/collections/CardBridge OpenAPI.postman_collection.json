@@ -10,7 +10,6 @@
       "item": [
         {
           "name": "create virtual card order",
-          "id": "e7c649df-d37a-46ab-a219-d77af6dff18b",
           "request": {
             "method": "POST",
             "header": [
@@ -37,7 +36,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"profileId\": \"4538749501943027969\",\n    \"cardOrderRef\": \"9\",\n    \"customerInfo\": {\n        \"phoneCountryCode\": \"86\",\n        \"phone\": \"+8613800138000\",\n        \"email\": \"123467@qq.com\"\n    },\n    \"kycInfo\": {\n        \"sumsubShareToken\": \"12\",\n        \"poaDocType\": \"UTILITY_BILL\",\n        \"poaDocUrlList\": [\n            \"http://www.baidu.com\"\n        ],\n        \"poaDocDate\": \"2024-01-01\",\n        \"addressLine1\": \"123 Orchard Road\",\n        \"addressLine2\": \"#04-56\",\n        \"state\": \"SH\",\n        \"city\": \"ShangHai\",\n        \"postalCode\": \"238867\",\n        \"country\": \"BG\",\n        \"employmentStatus\": \"EMPLOYED\",\n        \"employerName\": \"employerName\",\n        \"employmentJobIndustry\": \"RETAIL_TRADE\",\n        \"occupation\": \"PHYSIOTHERAPIST\",\n        \"jobSeniority\": \"DIRECTOR\",\n        \"purposeOfAccount\": \"CASH_ADVANCE_PROGRAM\",\n        \"sourceOfFunds\": \"OWN_BANK_ACCOUNT\",\n        \"sourceOfFundsCountry\": \"CN\",\n        \"sourceOfWealth\": \"EMPLOYMENT\"\n    }\n}",
+              "raw": "{\n    \"profileId\": \"<profileId>\",\n    \"cardOrderRef\": \"order-{{$timestamp}}\",\n    \"cardApplyMode\": \"COMPLETE\",\n    \"encryptedData\": {\n        \"customerInfo\": {\n            \"phoneCountryCode\": \"SG\",\n            \"phone\": \"+6591234567\",\n            \"email\": \"user@example.com\",\n            \"customerRef\": \"cust-{{$timestamp}}\"\n        },\n        \"kycInfo\": {\n            \"sumsubShareToken\": \"<Sumsub share token>\",\n            \"employmentStatus\": \"EMPLOYED\",\n            \"employerName\": \"Acme Pte Ltd\",\n            \"employmentJobIndustry\": \"INFORMATION\",\n            \"occupation\": \"IT_CONSULTANT\",\n            \"jobSeniority\": \"EXECUTIVE\",\n            \"purposeOfAccount\": \"DAILY_SPENDING\",\n            \"sourceOfFunds\": \"OWN_BANK_ACCOUNT\",\n            \"sourceOfFundsCountry\": \"SG\",\n            \"sourceOfWealth\": \"EMPLOYMENT\"\n        }\n    }\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -45,14 +44,14 @@
               }
             },
             "url": {
-              "raw": "{{open-api-host}}/open-api/card-order/v1/apply-virtual",
+              "raw": "{{open-api-host}}/open-api/card-order/v2/apply-virtual",
               "host": [
                 "{{open-api-host}}"
               ],
               "path": [
                 "open-api",
                 "card-order",
-                "v1",
+                "v2",
                 "apply-virtual"
               ]
             }
@@ -397,7 +396,6 @@
         },
         {
           "name": "retrieve Secure Card",
-          "id": "5eed6a3f-a901-44e7-b7bf-706c9132c44a",
           "request": {
             "method": "POST",
             "header": [
@@ -424,7 +422,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"cardId\": \"1133840055626895360\"\n}",
+              "raw": "{\n    \"cardId\": \"<cardId>\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -432,14 +430,14 @@
               }
             },
             "url": {
-              "raw": "{{open-api-host}}/open-api/card/v1/retrieve-secure-card",
+              "raw": "{{open-api-host}}/open-api/card/v2/retrieve-secure-card",
               "host": [
                 "{{open-api-host}}"
               ],
               "path": [
                 "open-api",
                 "card",
-                "v1",
+                "v2",
                 "retrieve-secure-card"
               ]
             }
@@ -733,7 +731,6 @@
         },
         {
           "name": "reset pin",
-          "id": "8d44bb75-bcc4-446d-b34d-ff1347ce6143",
           "request": {
             "method": "POST",
             "header": [
@@ -760,7 +757,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"cardId\": \"4591298458535677185\",\n    \"encryptedExpireDate\": \"<AES-GCM encrypted MMYY>\",\n    \"encryptedCvv2\": \"<AES-GCM encrypted CVV2>\",\n    \"encryptedPanLast4\": \"<AES-GCM encrypted PAN last 4>\",\n    \"encryptedNewPin\": \"<AES-GCM encrypted new PIN>\",\n    \"iv\": \"<iv>\"\n}",
+              "raw": "{\n    \"cardId\": \"<cardId>\",\n    \"encryptedData\": {\n        \"panLast4\": \"<last 4 digits of the card number>\",\n        \"cvv2\": \"<CVV2>\",\n        \"expireDate\": \"<mm/yy>\",\n        \"newPin\": \"<4-digit PIN>\"\n    }\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -768,14 +765,14 @@
               }
             },
             "url": {
-              "raw": "{{open-api-host}}/open-api/card/v1/reset-pin",
+              "raw": "{{open-api-host}}/open-api/card/v2/reset-pin",
               "host": [
                 "{{open-api-host}}"
               ],
               "path": [
                 "open-api",
                 "card",
-                "v1",
+                "v2",
                 "reset-pin"
               ]
             }
@@ -1468,6 +1465,75 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "dcs-encryption-keys",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{open-api-host}}/open-api/enterprise/v1/dcs-encryption-keys",
+              "host": [
+                "{{open-api-host}}"
+              ],
+              "path": [
+                "open-api",
+                "enterprise",
+                "v1",
+                "dcs-encryption-keys"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "upload-encryption-key",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"keyUse\": \"API\",\n    \"publicKey\": \"-----BEGIN PUBLIC KEY-----\\n<your RSA public key>\\n-----END PUBLIC KEY-----\\n\",\n    \"fingerprint\": \"<SHA-256 fingerprint of the public key, 64 hex characters>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{open-api-host}}/open-api/enterprise/v1/upload-encryption-key",
+              "host": [
+                "{{open-api-host}}"
+              ],
+              "path": [
+                "open-api",
+                "enterprise",
+                "v1",
+                "upload-encryption-key"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "encryption-keys",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{open-api-host}}/open-api/enterprise/v1/encryption-keys",
+              "host": [
+                "{{open-api-host}}"
+              ],
+              "path": [
+                "open-api",
+                "enterprise",
+                "v1",
+                "encryption-keys"
+              ]
+            }
+          },
+          "response": []
         }
       ],
       "id": "43c07b9c-17fb-4610-8b2b-b60c3c97b954"
@@ -1477,13 +1543,12 @@
       "item": [
         {
           "name": "create-customer",
-          "id": "3ad25fff-93a7-42d0-b8c6-75a119b3d5bf",
           "request": {
             "method": "POST",
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"phoneCountryCode\": \"MY\",\n    \"phone\": \"122765673\",\n    \"email\": \"122765673@qq.com\",\n    \"customerRef\": \"user122765673\"\n}",
+              "raw": "{\n    \"phoneCountryCode\": \"SG\",\n    \"customerRef\": \"cust-{{$timestamp}}\",\n    \"encryptedData\": {\n        \"phone\": \"+6591234567\",\n        \"email\": \"user@example.com\"\n    }\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1491,14 +1556,14 @@
               }
             },
             "url": {
-              "raw": "{{open-api-host}}/open-api/customer/v1/create-customer",
+              "raw": "{{open-api-host}}/open-api/customer/v2/create-customer",
               "host": [
                 "{{open-api-host}}"
               ],
               "path": [
                 "open-api",
                 "customer",
-                "v1",
+                "v2",
                 "create-customer"
               ]
             }
@@ -1507,13 +1572,12 @@
         },
         {
           "name": "send-otp",
-          "id": "a1f2c3d4-5b6e-47a8-9c01-2d3e4f5a6b7c",
           "request": {
             "method": "POST",
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"otpSendRef\": \"sms-test1780391422081943935\",\n    \"channel\": \"EMAIL\",\n    \"email\": \"12345678@qq.com\",\n    \"otp\": \"444555\",\n    \"language\": \"en\"\n}",
+              "raw": "{\n    \"otpSendRef\": \"otp-{{$timestamp}}\",\n    \"channel\": \"EMAIL\",\n    \"language\": \"en\",\n    \"encryptedData\": {\n        \"email\": \"user@example.com\",\n        \"otp\": \"123456\"\n    }\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1521,14 +1585,14 @@
               }
             },
             "url": {
-              "raw": "{{open-api-host}}/open-api/customer/v1/send-otp",
+              "raw": "{{open-api-host}}/open-api/customer/v2/send-otp",
               "host": [
                 "{{open-api-host}}"
               ],
               "path": [
                 "open-api",
                 "customer",
-                "v1",
+                "v2",
                 "send-otp"
               ]
             }
@@ -1574,13 +1638,12 @@
         },
         {
           "name": "apply-kyc",
-          "id": "1e96ae15-8d3a-4a07-a6be-fe5def9ec34a",
           "request": {
             "method": "POST",
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"kycTicketRef\": \"487444861530117683\",\n    \"customerId\": \"4879846599637290752\",\n    \"identifyProofList\": [\n        {\n            \"identityProofUrl\": \"risk-center/kyc/2026-01-12/10169996/20260112/37d5782c-08da-45e9-8dac-3f43ff0f5897.jpg\",\n            \"identityProofType\": \"ID_CARD\",\n            \"identityProofSubType\": \"FRONT_SIDE\",\n            \"identityProofIssuedCountry\": \"MYS\"\n        },\n        {\n            \"identityProofUrl\": \"risk-center/kyc/2026-01-12/10169996/20260112/37d5782c-08da-45e9-8dac-3f43ff0f5897.jpg\",\n            \"identityProofType\": \"ID_CARD\",\n            \"identityProofSubType\": \"FRONT_SIDE\",\n            \"identityProofIssuedCountry\": \"MYS\"\n        }\n    ],\n    \"addressProofList\": [\n        {\n            \"addressProofType\": \"UTILITY_BILL\",\n            \"addressProofIssuedCountry\": \"CN\",\n            \"addressProofUrl\": \"risk-center/kyc/2026-01-12/10169996/20260112/37d5782c-08da-45e9-8dac-3f43ff0f5897.jpg\"\n        },\n        {\n            \"addressProofType\": \"UTILITY_BILL\",\n            \"addressProofIssuedCountry\": \"CN\",\n            \"addressProofUrl\": \"risk-center/kyc/2026-01-12/10169996/20260112/37d5782c-08da-45e9-8dac-3f43ff0f5897.jpg\"\n        }\n    ],\n    \"kycCareerInfo\": {\n        \"employmentStatus\": \"EMPLOYED\",\n        \"employerName\": \"LTD\",\n        \"employmentJobIndustry\": \"INFORMATION\",\n        \"occupation\": \"APPLICATION_PROGRAMMER\",\n        \"jobSeniority\": \"MANAGERIAL\",\n        \"purposeOfAccount\": \"DAILY_SPENDING\",\n        \"sourceOfFunds\": \"OWN_BANK_ACCOUNT\",\n        \"sourceOfFundsCountry\": \"SG\",\n        \"sourceOfWealth\": \"EMPLOYMENT\"\n    }\n}",
+              "raw": "{\n    \"kycTicketRef\": \"kyc-{{$timestamp}}\",\n    \"customerId\": \"<customerId>\",\n    \"identifyProofList\": [\n        {\n            \"identityProofUrl\": \"<objectKey returned by generate-pre-upload-url>\",\n            \"identityProofType\": \"PASSPORT\",\n            \"identityProofSubType\": \"FRONT_SIDE\",\n            \"identityProofIssuedCountry\": \"SG\"\n        }\n    ],\n    \"addressProofList\": [\n        {\n            \"addressProofType\": \"UTILITY_BILL\",\n            \"addressProofIssuedCountry\": \"SG\",\n            \"addressProofUrl\": \"<objectKey returned by generate-pre-upload-url>\"\n        }\n    ],\n    \"encryptedData\": {\n        \"kycCareerInfo\": {\n            \"employmentStatus\": \"EMPLOYED\",\n            \"employerName\": \"Acme Pte Ltd\",\n            \"employmentJobIndustry\": \"INFORMATION\",\n            \"occupation\": \"IT_CONSULTANT\",\n            \"jobSeniority\": \"EXECUTIVE\",\n            \"purposeOfAccount\": \"DAILY_SPENDING\",\n            \"sourceOfFunds\": \"OWN_BANK_ACCOUNT\",\n            \"sourceOfFundsCountry\": \"SG\",\n            \"sourceOfWealth\": \"EMPLOYMENT\"\n        }\n    }\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1588,14 +1651,14 @@
               }
             },
             "url": {
-              "raw": "{{open-api-host}}/open-api/kyc-ticket/v1/apply-kyc",
+              "raw": "{{open-api-host}}/open-api/kyc-ticket/v2/apply-kyc",
               "host": [
                 "{{open-api-host}}"
               ],
               "path": [
                 "open-api",
                 "kyc-ticket",
-                "v1",
+                "v2",
                 "apply-kyc"
               ]
             }
@@ -1731,13 +1794,12 @@
         },
         {
           "name": "apply-virtual-normal",
-          "id": "8e645d64-6c29-4fe3-a06f-deaa4dbe60b0",
           "request": {
             "method": "POST",
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"profileId\": \"4874478085033224960\",\n    \"cardType\": \"VIRTUAL\",\n    \"cardOrderRef\": \"17592183381555\",\n    \"cardApplyMode\": \"NORMAL\",\n    \"customerId\": \"4879846599637290752\",\n    \"kycTicketId\": \"4879840591766572801\"\n}",
+              "raw": "{\n    \"profileId\": \"<profileId>\",\n    \"cardOrderRef\": \"order-0001\",\n    \"cardApplyMode\": \"NORMAL\",\n    \"customerId\": \"<customerId>\",\n    \"kycTicketId\": \"<kycTicketId>\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1745,14 +1807,14 @@
               }
             },
             "url": {
-              "raw": "{{open-api-host}}/open-api/card-order/v1/apply-virtual",
+              "raw": "{{open-api-host}}/open-api/card-order/v2/apply-virtual",
               "host": [
                 "{{open-api-host}}"
               ],
               "path": [
                 "open-api",
                 "card-order",
-                "v1",
+                "v2",
                 "apply-virtual"
               ]
             }
@@ -2411,6 +2473,279 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "create virtual card order (v1)",
+          "id": "e7c649df-d37a-46ab-a219-d77af6dff18b",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{api-key}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{X-TIMESTAMP}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{X-DAPI-NONCE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{X-SIGNATURE}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"profileId\": \"4538749501943027969\",\n    \"cardOrderRef\": \"9\",\n    \"customerInfo\": {\n        \"phoneCountryCode\": \"86\",\n        \"phone\": \"+8613800138000\",\n        \"email\": \"123467@qq.com\"\n    },\n    \"kycInfo\": {\n        \"sumsubShareToken\": \"12\",\n        \"poaDocType\": \"UTILITY_BILL\",\n        \"poaDocUrlList\": [\n            \"http://www.baidu.com\"\n        ],\n        \"poaDocDate\": \"2024-01-01\",\n        \"addressLine1\": \"123 Orchard Road\",\n        \"addressLine2\": \"#04-56\",\n        \"state\": \"SH\",\n        \"city\": \"ShangHai\",\n        \"postalCode\": \"238867\",\n        \"country\": \"BG\",\n        \"employmentStatus\": \"EMPLOYED\",\n        \"employerName\": \"employerName\",\n        \"employmentJobIndustry\": \"RETAIL_TRADE\",\n        \"occupation\": \"PHYSIOTHERAPIST\",\n        \"jobSeniority\": \"DIRECTOR\",\n        \"purposeOfAccount\": \"CASH_ADVANCE_PROGRAM\",\n        \"sourceOfFunds\": \"OWN_BANK_ACCOUNT\",\n        \"sourceOfFundsCountry\": \"CN\",\n        \"sourceOfWealth\": \"EMPLOYMENT\"\n    }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{open-api-host}}/open-api/card-order/v1/apply-virtual",
+              "host": [
+                "{{open-api-host}}"
+              ],
+              "path": [
+                "open-api",
+                "card-order",
+                "v1",
+                "apply-virtual"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "retrieve Secure Card (v1)",
+          "id": "5eed6a3f-a901-44e7-b7bf-706c9132c44a",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{api-key}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{X-TIMESTAMP}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{X-DAPI-NONCE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{X-SIGNATURE}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"cardId\": \"1133840055626895360\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{open-api-host}}/open-api/card/v1/retrieve-secure-card",
+              "host": [
+                "{{open-api-host}}"
+              ],
+              "path": [
+                "open-api",
+                "card",
+                "v1",
+                "retrieve-secure-card"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "reset pin (v1)",
+          "id": "8d44bb75-bcc4-446d-b34d-ff1347ce6143",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{api-key}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{X-TIMESTAMP}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{X-DAPI-NONCE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{X-SIGNATURE}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"cardId\": \"4591298458535677185\",\n    \"encryptedExpireDate\": \"<AES-GCM encrypted MMYY>\",\n    \"encryptedCvv2\": \"<AES-GCM encrypted CVV2>\",\n    \"encryptedPanLast4\": \"<AES-GCM encrypted PAN last 4>\",\n    \"encryptedNewPin\": \"<AES-GCM encrypted new PIN>\",\n    \"iv\": \"<iv>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{open-api-host}}/open-api/card/v1/reset-pin",
+              "host": [
+                "{{open-api-host}}"
+              ],
+              "path": [
+                "open-api",
+                "card",
+                "v1",
+                "reset-pin"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "create-customer (v1)",
+          "id": "3ad25fff-93a7-42d0-b8c6-75a119b3d5bf",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"phoneCountryCode\": \"MY\",\n    \"phone\": \"122765673\",\n    \"email\": \"122765673@qq.com\",\n    \"customerRef\": \"user122765673\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{open-api-host}}/open-api/customer/v1/create-customer",
+              "host": [
+                "{{open-api-host}}"
+              ],
+              "path": [
+                "open-api",
+                "customer",
+                "v1",
+                "create-customer"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "send-otp (v1)",
+          "id": "a1f2c3d4-5b6e-47a8-9c01-2d3e4f5a6b7c",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"otpSendRef\": \"sms-test1780391422081943935\",\n    \"channel\": \"EMAIL\",\n    \"email\": \"12345678@qq.com\",\n    \"otp\": \"444555\",\n    \"language\": \"en\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{open-api-host}}/open-api/customer/v1/send-otp",
+              "host": [
+                "{{open-api-host}}"
+              ],
+              "path": [
+                "open-api",
+                "customer",
+                "v1",
+                "send-otp"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "apply-kyc (v1)",
+          "id": "1e96ae15-8d3a-4a07-a6be-fe5def9ec34a",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"kycTicketRef\": \"487444861530117683\",\n    \"customerId\": \"4879846599637290752\",\n    \"identifyProofList\": [\n        {\n            \"identityProofUrl\": \"risk-center/kyc/2026-01-12/10169996/20260112/37d5782c-08da-45e9-8dac-3f43ff0f5897.jpg\",\n            \"identityProofType\": \"ID_CARD\",\n            \"identityProofSubType\": \"FRONT_SIDE\",\n            \"identityProofIssuedCountry\": \"MYS\"\n        },\n        {\n            \"identityProofUrl\": \"risk-center/kyc/2026-01-12/10169996/20260112/37d5782c-08da-45e9-8dac-3f43ff0f5897.jpg\",\n            \"identityProofType\": \"ID_CARD\",\n            \"identityProofSubType\": \"FRONT_SIDE\",\n            \"identityProofIssuedCountry\": \"MYS\"\n        }\n    ],\n    \"addressProofList\": [\n        {\n            \"addressProofType\": \"UTILITY_BILL\",\n            \"addressProofIssuedCountry\": \"CN\",\n            \"addressProofUrl\": \"risk-center/kyc/2026-01-12/10169996/20260112/37d5782c-08da-45e9-8dac-3f43ff0f5897.jpg\"\n        },\n        {\n            \"addressProofType\": \"UTILITY_BILL\",\n            \"addressProofIssuedCountry\": \"CN\",\n            \"addressProofUrl\": \"risk-center/kyc/2026-01-12/10169996/20260112/37d5782c-08da-45e9-8dac-3f43ff0f5897.jpg\"\n        }\n    ],\n    \"kycCareerInfo\": {\n        \"employmentStatus\": \"EMPLOYED\",\n        \"employerName\": \"LTD\",\n        \"employmentJobIndustry\": \"INFORMATION\",\n        \"occupation\": \"APPLICATION_PROGRAMMER\",\n        \"jobSeniority\": \"MANAGERIAL\",\n        \"purposeOfAccount\": \"DAILY_SPENDING\",\n        \"sourceOfFunds\": \"OWN_BANK_ACCOUNT\",\n        \"sourceOfFundsCountry\": \"SG\",\n        \"sourceOfWealth\": \"EMPLOYMENT\"\n    }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{open-api-host}}/open-api/kyc-ticket/v1/apply-kyc",
+              "host": [
+                "{{open-api-host}}"
+              ],
+              "path": [
+                "open-api",
+                "kyc-ticket",
+                "v1",
+                "apply-kyc"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "apply-virtual-normal (v1)",
+          "id": "8e645d64-6c29-4fe3-a06f-deaa4dbe60b0",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"profileId\": \"4874478085033224960\",\n    \"cardType\": \"VIRTUAL\",\n    \"cardOrderRef\": \"17592183381555\",\n    \"cardApplyMode\": \"NORMAL\",\n    \"customerId\": \"4879846599637290752\",\n    \"kycTicketId\": \"4879840591766572801\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{open-api-host}}/open-api/card-order/v1/apply-virtual",
+              "host": [
+                "{{open-api-host}}"
+              ],
+              "path": [
+                "open-api",
+                "card-order",
+                "v1",
+                "apply-virtual"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     }
@@ -2424,6 +2759,102 @@
         "packages": {},
         "requests": {},
         "exec": [
+          "// ===== Payload encryption (JWE) =====",
+          "// Write \"encryptedData\" in the request body as a plain JSON object. This script queries the DCS",
+          "// public key, replaces the object with its ciphertext, and then the request is signed as usual.",
+          "// A string value is treated as ciphertext and sent unchanged.",
+          "// The key is queried for every request to keep testing simple. In your own system, verify the",
+          "// fingerprint once and cache the key.",
+          "const bytesToBase64Url = (bytes) => btoa(Array.from(new Uint8Array(bytes), (b) => String.fromCharCode(b)).join(''))",
+          "    .replace(/\\+/g, '-').replace(/\\//g, '_').replace(/=+$/, '');",
+          "",
+          "async function queryDcsPublicKey() {",
+          "    const hmac = require('crypto-js');",
+          "    const apiKey = pm.environment.get('api-key');",
+          "    const timestamp = Date.now().toString();",
+          "    const nonce = String(Math.floor(Math.random() * 90000) + 10000);",
+          "    const response = await pm.sendRequest({",
+          "        url: pm.variables.replaceIn('{{open-api-host}}/open-api/enterprise/v1/dcs-encryption-keys'),",
+          "        method: 'GET',",
+          "        header: {",
+          "            'X-DAPI-API-KEY': apiKey,",
+          "            'X-DAPI-TIMESTAMP': timestamp,",
+          "            'X-DAPI-NONCE': nonce,",
+          "            'X-DAPI-SIGN': hmac.HmacSHA256(apiKey + timestamp + nonce, pm.environment.get('secret-key')).toString()",
+          "        }",
+          "    });",
+          "    const result = response.json();",
+          "    if (result.code !== 'SYS_SUCCESS') {",
+          "        throw new Error('Failed to query the DCS public key: ' + result.code + ' ' + result.message);",
+          "    }",
+          "    // The key in use comes first",
+          "    const key = result.data.keys.filter((k) => k.keyUse === 'API')[0];",
+          "    if (!key) {",
+          "        throw new Error('No DCS public key returned');",
+          "    }",
+          "    const der = Uint8Array.from(atob(key.publicKey.replace(/-----[A-Z ]+-----|\\s/g, '')), (c) => c.charCodeAt(0));",
+          "    const digest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', der)),",
+          "        (b) => b.toString(16).padStart(2, '0')).join('');",
+          "    if (digest !== key.fingerprint) {",
+          "        throw new Error('The DCS public key does not match its fingerprint');",
+          "    }",
+          "    console.log('DCS public key kid:', key.kid, 'fingerprint:', digest, '- check it against the documentation');",
+          "    return { kid: key.kid, der };",
+          "}",
+          "",
+          "async function encryptToJwe(plaintext) {",
+          "    const { kid, der } = await queryDcsPublicKey();",
+          "    const encoder = new TextEncoder();",
+          "    const header = bytesToBase64Url(encoder.encode(JSON.stringify({ alg: 'RSA-OAEP-256', enc: 'A256GCM', kid })));",
+          "    const cek = crypto.getRandomValues(new Uint8Array(32));",
+          "    const iv = crypto.getRandomValues(new Uint8Array(12));",
+          "    const rsaKey = await crypto.subtle.importKey('spki', der, { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['encrypt']);",
+          "    const encryptedKey = await crypto.subtle.encrypt({ name: 'RSA-OAEP' }, rsaKey, cek);",
+          "    const aesKey = await crypto.subtle.importKey('raw', cek, 'AES-GCM', false, ['encrypt']);",
+          "    const sealed = new Uint8Array(await crypto.subtle.encrypt(",
+          "        { name: 'AES-GCM', iv, additionalData: encoder.encode(header), tagLength: 128 }, aesKey, encoder.encode(plaintext)));",
+          "    return [header, bytesToBase64Url(encryptedKey), bytesToBase64Url(iv),",
+          "        bytesToBase64Url(sealed.slice(0, -16)), bytesToBase64Url(sealed.slice(-16))].join('.');",
+          "}",
+          "",
+          "function parsePayloadToEncrypt() {",
+          "    const raw = pm.request.body && pm.request.body.raw;",
+          "    if (!raw || !raw.includes('\"encryptedData\"')) {",
+          "        return null;",
+          "    }",
+          "    // Resolve variables first so that the signature covers the body that is actually sent",
+          "    const resolved = pm.variables.replaceIn(raw);",
+          "    pm.request.body.update({ mode: 'raw', raw: resolved, options: { raw: { language: 'json' } } });",
+          "    const body = JSON.parse(resolved);",
+          "    return body.encryptedData !== null && typeof body.encryptedData === 'object' ? body : null;",
+          "}",
+          "",
+          "async function encryptPayload(body) {",
+          "    if (typeof crypto === 'undefined' || !crypto.subtle) {",
+          "        throw new Error('This Postman version does not support Web Crypto. Update Postman and try again');",
+          "    }",
+          "    body.encryptedData = await encryptToJwe(JSON.stringify(body.encryptedData));",
+          "    pm.request.body.update({ mode: 'raw', raw: JSON.stringify(body, null, 4), options: { raw: { language: 'json' } } });",
+          "}",
+          "",
+          "const payloadToEncrypt = parsePayloadToEncrypt();",
+          "if (payloadToEncrypt) {",
+          "    // The sandbox may end the script while Web Crypto is still working; an active timer keeps it running",
+          "    const keepAlive = setInterval(() => {}, 1000);",
+          "    encryptPayload(payloadToEncrypt)",
+          "        .then(signRequest)",
+          "        .catch((error) => {",
+          "            // Do not send the request, otherwise encryptedData would leave in plain text",
+          "            console.error('Request not sent. ' + error.message);",
+          "            pm.execution.skipRequest();",
+          "        })",
+          "        .then(() => clearInterval(keepAlive));",
+          "} else {",
+          "    signRequest();",
+          "}",
+          "// ===== End of payload encryption =====",
+          "",
+          "function signRequest() {",
           "// Pre-request script to generate HMAC-SHA256 signature in Postman",
           "const CryptoJS = require('crypto-js');",
           "",
@@ -2477,13 +2908,9 @@
           "    key: 'X-DAPI-NONCE',",
           "    value: nonce",
           "});",
-          "// Log the signature and timestamp for debugging purposes",
-          "console.log('dataToSign:', dataToSign);",
-          "console.log('Signature:', signature);",
-          "console.log('Timestamp:', timestamp);",
-          "console.log('nonce:', nonce);",
           "",
-          ""
+          "",
+          "}"
         ]
       }
     },

@@ -38,7 +38,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"mobileCode\":\"SG\", \n    \"mobile\": \"88998838\",\n    \"behavioral\":\"REGISTER\"\n}",
+              "raw": "{\n    \"mobileCode\": \"SG\",\n    \"behavioral\": \"REGISTER\",\n    \"encryptedData\": {\n        \"mobile\": \"91234567\"\n    }\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -46,13 +46,13 @@
               }
             },
             "url": {
-              "raw": "{{host}}/captcha/v1/send-mobile-code",
+              "raw": "{{host}}/captcha/v2/send-mobile-code",
               "host": [
                 "{{host}}"
               ],
               "path": [
                 "captcha",
-                "v1",
+                "v2",
                 "send-mobile-code"
               ]
             }
@@ -61,7 +61,6 @@
         },
         {
           "name": "send-email-code",
-          "id": "3821a943-0274-49ac-8f44-961532f4466b",
           "request": {
             "method": "POST",
             "header": [
@@ -88,7 +87,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"email\": \"test@example.com\",\n    \"externalUserId\": \"68c80b21-ffde-4d02-afa0-6765afc48e36\",\n    \"behavioral\": \"REGISTER\"\n}",
+              "raw": "{\n    \"behavioral\": \"REGISTER\",\n    \"encryptedData\": {\n        \"email\": \"user@example.com\"\n    }\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -96,13 +95,13 @@
               }
             },
             "url": {
-              "raw": "{{host}}/captcha/v1/send-email-code",
+              "raw": "{{host}}/captcha/v2/send-email-code",
               "host": [
                 "{{host}}"
               ],
               "path": [
                 "captcha",
-                "v1",
+                "v2",
                 "send-email-code"
               ]
             }
@@ -148,7 +147,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"mobileCode\":\"SG\",\n    \"mobile\": \"88998878\",\n    \"smsCode\":\"111111\"\n}",
+              "raw": "{\n    \"mobileCode\": \"SG\",\n    \"smsCode\": \"<smsCode>\",\n    \"encryptedData\": {\n        \"mobile\": \"91234567\"\n    }\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -156,13 +155,13 @@
               }
             },
             "url": {
-              "raw": "{{host}}/account/v1/register",
+              "raw": "{{host}}/account/v2/register",
               "host": [
                 "{{host}}"
               ],
               "path": [
                 "account",
-                "v1",
+                "v2",
                 "register"
               ]
             }
@@ -2774,19 +2773,19 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{host}}/kyc/v1/detail?externalUserId=222fdca8-3ba2-4e8e-8c3a-7702ef7807ef",
+              "raw": "{{host}}/kyc/v2/detail?externalUserId=YOUR_EXTERNAL_USER_ID",
               "host": [
                 "{{host}}"
               ],
               "path": [
                 "kyc",
-                "v1",
+                "v2",
                 "detail"
               ],
               "query": [
                 {
                   "key": "externalUserId",
-                  "value": "222fdca8-3ba2-4e8e-8c3a-7702ef7807ef"
+                  "value": "YOUR_EXTERNAL_USER_ID"
                 }
               ]
             }
@@ -2800,7 +2799,6 @@
       "item": [
         {
           "name": "apply-kyc",
-          "id": "02609025-c7f6-4e37-9ce9-f08304760b32",
           "request": {
             "method": "POST",
             "header": [
@@ -2827,7 +2825,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"kycTicketRef\": \"kyc-ticket-ref-001\",\n    \"externalUserId\": \"68c80b21-ffde-4d02-afa0-6765afc48e36\",\n    \"poiFiles\": [\n        {\n            \"poiUrl\": \"https://example.com/poi-front.jpg\",\n            \"poiType\": \"PASSPORT\",\n            \"poiCountryCode\": \"SG\"\n        }\n    ],\n    \"poaFiles\": [\n        {\n            \"poaUrl\": \"https://example.com/poa.pdf\",\n            \"poaType\": \"UTILITY_BILL\",\n            \"poaCountryCode\": \"SG\"\n        }\n    ],\n    \"careerInfo\": {\n        \"employmentStatus\": \"EMPLOYED\",\n        \"employerName\": \"DCS\",\n        \"occupation\": \"Engineer\",\n        \"purposeOfAccount\": \"PAYMENT\",\n        \"sourceOfFunds\": \"SALARY\",\n        \"sourceOfFundsCountryCode\": \"SG\"\n    },\n    \"email\": \"test@example.com\",\n    \"mobileAreaCode\": \"SG\",\n    \"mobilePhone\": \"81234567\"\n}",
+              "raw": "{\n    \"kycTicketRef\": \"kyc-{{$timestamp}}\",\n    \"externalUserId\": \"<externalUserId>\",\n    \"poiFiles\": [\n        {\n            \"poiUrl\": \"https://example.com/poi-front.jpg\",\n            \"poiType\": \"PASSPORT\",\n            \"poiCountryCode\": \"SG\"\n        }\n    ],\n    \"poaFiles\": [\n        {\n            \"poaUrl\": \"https://example.com/poa.pdf\",\n            \"poaType\": \"UTILITY_BILL\",\n            \"poaCountryCode\": \"SG\"\n        }\n    ],\n    \"mobileAreaCode\": \"SG\",\n    \"encryptedData\": {\n        \"careerInfo\": {\n            \"employmentStatus\": \"EMPLOYED\",\n            \"employerName\": \"Acme Pte Ltd\",\n            \"employmentJobIndustry\": \"INFORMATION\",\n            \"occupation\": \"IT_CONSULTANT\",\n            \"jobSeniority\": \"EXECUTIVE\",\n            \"purposeOfAccount\": \"DAILY_SPENDING\",\n            \"sourceOfFunds\": \"OWN_BANK_ACCOUNT\",\n            \"sourceOfFundsCountryCode\": \"SG\",\n            \"sourceOfWealth\": \"EMPLOYMENT\"\n        },\n        \"email\": \"user@example.com\",\n        \"mobilePhone\": \"91234567\"\n    }\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2835,13 +2833,13 @@
               }
             },
             "url": {
-              "raw": "{{host}}/kyc-ticket/v1/apply-kyc",
+              "raw": "{{host}}/kyc-ticket/v2/apply-kyc",
               "host": [
                 "{{host}}"
               ],
               "path": [
                 "kyc-ticket",
-                "v1",
+                "v2",
                 "apply-kyc"
               ]
             }
@@ -3187,6 +3185,80 @@
               "path": [
                 "ping",
                 "v1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "enterprise",
+      "item": [
+        {
+          "name": "dcs-encryption-keys",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/open-api-decard/enterprise/v1/dcs-encryption-keys",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "open-api-decard",
+                "enterprise",
+                "v1",
+                "dcs-encryption-keys"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "upload-encryption-key",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"publicKey\": \"-----BEGIN PUBLIC KEY-----\\n<your RSA public key>\\n-----END PUBLIC KEY-----\\n\",\n    \"fingerprint\": \"<SHA-256 fingerprint of the public key, 64 hex characters>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/open-api-decard/enterprise/v1/upload-encryption-key",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "open-api-decard",
+                "enterprise",
+                "v1",
+                "upload-encryption-key"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "encryption-keys",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/open-api-decard/enterprise/v1/encryption-keys",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "open-api-decard",
+                "enterprise",
+                "v1",
+                "encryption-keys"
               ]
             }
           },
@@ -3718,6 +3790,235 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "send-mobile-code (v1)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{SIGNATURE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{timestamp}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{nonce}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"mobileCode\":\"SG\", \n    \"mobile\": \"88998838\",\n    \"behavioral\":\"REGISTER\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/captcha/v1/send-mobile-code",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "captcha",
+                "v1",
+                "send-mobile-code"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "send-email-code (v1)",
+          "id": "3821a943-0274-49ac-8f44-961532f4466b",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{SIGNATURE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{timestamp}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{nonce}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"test@example.com\",\n    \"externalUserId\": \"68c80b21-ffde-4d02-afa0-6765afc48e36\",\n    \"behavioral\": \"REGISTER\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/captcha/v1/send-email-code",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "captcha",
+                "v1",
+                "send-email-code"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "register (v1)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{SIGNATURE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{timestamp}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{nonce}}",
+                "type": "text"
+              },
+              {
+                "key": "",
+                "value": "",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"mobileCode\":\"SG\",\n    \"mobile\": \"88998878\",\n    \"smsCode\":\"111111\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/account/v1/register",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "account",
+                "v1",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "detail (v1)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/kyc/v1/detail?externalUserId=222fdca8-3ba2-4e8e-8c3a-7702ef7807ef",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "kyc",
+                "v1",
+                "detail"
+              ],
+              "query": [
+                {
+                  "key": "externalUserId",
+                  "value": "222fdca8-3ba2-4e8e-8c3a-7702ef7807ef"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "apply-kyc (v1)",
+          "id": "02609025-c7f6-4e37-9ce9-f08304760b32",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DAPI-API-KEY",
+                "value": "{{apiKey}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-SIGN",
+                "value": "{{SIGNATURE}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-TIMESTAMP",
+                "value": "{{timestamp}}",
+                "type": "text"
+              },
+              {
+                "key": "X-DAPI-NONCE",
+                "value": "{{nonce}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"kycTicketRef\": \"kyc-ticket-ref-001\",\n    \"externalUserId\": \"68c80b21-ffde-4d02-afa0-6765afc48e36\",\n    \"poiFiles\": [\n        {\n            \"poiUrl\": \"https://example.com/poi-front.jpg\",\n            \"poiType\": \"PASSPORT\",\n            \"poiCountryCode\": \"SG\"\n        }\n    ],\n    \"poaFiles\": [\n        {\n            \"poaUrl\": \"https://example.com/poa.pdf\",\n            \"poaType\": \"UTILITY_BILL\",\n            \"poaCountryCode\": \"SG\"\n        }\n    ],\n    \"careerInfo\": {\n        \"employmentStatus\": \"EMPLOYED\",\n        \"employerName\": \"DCS\",\n        \"occupation\": \"Engineer\",\n        \"purposeOfAccount\": \"PAYMENT\",\n        \"sourceOfFunds\": \"SALARY\",\n        \"sourceOfFundsCountryCode\": \"SG\"\n    },\n    \"email\": \"test@example.com\",\n    \"mobileAreaCode\": \"SG\",\n    \"mobilePhone\": \"81234567\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/kyc-ticket/v1/apply-kyc",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "kyc-ticket",
+                "v1",
+                "apply-kyc"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     }
@@ -3730,6 +4031,102 @@
         "packages": {},
         "requests": {},
         "exec": [
+          "// ===== Payload encryption (JWE) =====",
+          "// Write \"encryptedData\" in the request body as a plain JSON object. This script queries the DCS",
+          "// public key, replaces the object with its ciphertext, and then the request is signed as usual.",
+          "// A string value is treated as ciphertext and sent unchanged.",
+          "// The key is queried for every request to keep testing simple. In your own system, verify the",
+          "// fingerprint once and cache the key.",
+          "const bytesToBase64Url = (bytes) => btoa(Array.from(new Uint8Array(bytes), (b) => String.fromCharCode(b)).join(''))",
+          "    .replace(/\\+/g, '-').replace(/\\//g, '_').replace(/=+$/, '');",
+          "",
+          "async function queryDcsPublicKey() {",
+          "    const hmac = require('crypto-js');",
+          "    const apiKey = pm.environment.get('apiKey');",
+          "    const timestamp = Date.now().toString();",
+          "    const nonce = String(Math.floor(Math.random() * 90000) + 10000);",
+          "    const response = await pm.sendRequest({",
+          "        url: pm.variables.replaceIn('{{host}}/open-api-decard/enterprise/v1/dcs-encryption-keys'),",
+          "        method: 'GET',",
+          "        header: {",
+          "            'X-DAPI-API-KEY': apiKey,",
+          "            'X-DAPI-TIMESTAMP': timestamp,",
+          "            'X-DAPI-NONCE': nonce,",
+          "            'X-DAPI-SIGN': hmac.HmacSHA256(apiKey + timestamp + nonce, pm.environment.get('apiSecret')).toString()",
+          "        }",
+          "    });",
+          "    const result = response.json();",
+          "    if (result.code !== 'SYS_SUCCESS') {",
+          "        throw new Error('Failed to query the DCS public key: ' + result.code + ' ' + result.message);",
+          "    }",
+          "    // The key in use comes first",
+          "    const key = result.data.keys[0];",
+          "    if (!key) {",
+          "        throw new Error('No DCS public key returned');",
+          "    }",
+          "    const der = Uint8Array.from(atob(key.publicKey.replace(/-----[A-Z ]+-----|\\s/g, '')), (c) => c.charCodeAt(0));",
+          "    const digest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', der)),",
+          "        (b) => b.toString(16).padStart(2, '0')).join('');",
+          "    if (digest !== key.fingerprint) {",
+          "        throw new Error('The DCS public key does not match its fingerprint');",
+          "    }",
+          "    console.log('DCS public key kid:', key.kid, 'fingerprint:', digest, '- check it against the documentation');",
+          "    return { kid: key.kid, der };",
+          "}",
+          "",
+          "async function encryptToJwe(plaintext) {",
+          "    const { kid, der } = await queryDcsPublicKey();",
+          "    const encoder = new TextEncoder();",
+          "    const header = bytesToBase64Url(encoder.encode(JSON.stringify({ alg: 'RSA-OAEP-256', enc: 'A256GCM', kid })));",
+          "    const cek = crypto.getRandomValues(new Uint8Array(32));",
+          "    const iv = crypto.getRandomValues(new Uint8Array(12));",
+          "    const rsaKey = await crypto.subtle.importKey('spki', der, { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['encrypt']);",
+          "    const encryptedKey = await crypto.subtle.encrypt({ name: 'RSA-OAEP' }, rsaKey, cek);",
+          "    const aesKey = await crypto.subtle.importKey('raw', cek, 'AES-GCM', false, ['encrypt']);",
+          "    const sealed = new Uint8Array(await crypto.subtle.encrypt(",
+          "        { name: 'AES-GCM', iv, additionalData: encoder.encode(header), tagLength: 128 }, aesKey, encoder.encode(plaintext)));",
+          "    return [header, bytesToBase64Url(encryptedKey), bytesToBase64Url(iv),",
+          "        bytesToBase64Url(sealed.slice(0, -16)), bytesToBase64Url(sealed.slice(-16))].join('.');",
+          "}",
+          "",
+          "function parsePayloadToEncrypt() {",
+          "    const raw = pm.request.body && pm.request.body.raw;",
+          "    if (!raw || !raw.includes('\"encryptedData\"')) {",
+          "        return null;",
+          "    }",
+          "    // Resolve variables first so that the signature covers the body that is actually sent",
+          "    const resolved = pm.variables.replaceIn(raw);",
+          "    pm.request.body.update({ mode: 'raw', raw: resolved, options: { raw: { language: 'json' } } });",
+          "    const body = JSON.parse(resolved);",
+          "    return body.encryptedData !== null && typeof body.encryptedData === 'object' ? body : null;",
+          "}",
+          "",
+          "async function encryptPayload(body) {",
+          "    if (typeof crypto === 'undefined' || !crypto.subtle) {",
+          "        throw new Error('This Postman version does not support Web Crypto. Update Postman and try again');",
+          "    }",
+          "    body.encryptedData = await encryptToJwe(JSON.stringify(body.encryptedData));",
+          "    pm.request.body.update({ mode: 'raw', raw: JSON.stringify(body, null, 4), options: { raw: { language: 'json' } } });",
+          "}",
+          "",
+          "const payloadToEncrypt = parsePayloadToEncrypt();",
+          "if (payloadToEncrypt) {",
+          "    // The sandbox may end the script while Web Crypto is still working; an active timer keeps it running",
+          "    const keepAlive = setInterval(() => {}, 1000);",
+          "    encryptPayload(payloadToEncrypt)",
+          "        .then(signRequest)",
+          "        .catch((error) => {",
+          "            // Do not send the request, otherwise encryptedData would leave in plain text",
+          "            console.error('Request not sent. ' + error.message);",
+          "            pm.execution.skipRequest();",
+          "        })",
+          "        .then(() => clearInterval(keepAlive));",
+          "} else {",
+          "    signRequest();",
+          "}",
+          "// ===== End of payload encryption =====",
+          "",
+          "function signRequest() {",
           "//生成随机数",
           "let randomNumber = Math.floor(Math.random() * 1000000000000); // 生成 0 到 999999999999 之间的随机数",
           "pm.globals.set(\"tranid\",randomNumber)",
@@ -3841,7 +4238,8 @@
           "    value: nonce",
           "});",
           "// console.log(signature);",
-          ""
+          "",
+          "}"
         ]
       }
     },

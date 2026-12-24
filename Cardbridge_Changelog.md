@@ -1,5 +1,32 @@
 ## Change Logs
 
+# 20261224
+__Payload encryption (JWE)__
+
+- The collection pre-request script encrypts `encryptedData` automatically: write it as a plain JSON object, and the script queries the DCS public key, encrypts the object and signs the request
+- Requires a Postman version with Web Crypto support (tested with the runtime of 11.69.6). On older versions, requests with `encryptedData` are not sent; other requests are not affected
+- The environments point to the sandbox by default. Fill in your own API Key and Secret Key
+- The pre-request script no longer prints the string to sign, which contains the API Key
+
+__Upgraded to v2__
+
+- POST /open-api/customer/v2/create-customer
+- POST /open-api/customer/v2/send-otp
+- POST /open-api/kyc-ticket/v2/apply-kyc
+- POST /open-api/card-order/v2/apply-virtual
+- POST /open-api/card/v2/reset-pin
+- POST /open-api/card/v2/retrieve-secure-card
+
+__Enterprise__
+
+- GET /open-api/enterprise/v1/dcs-encryption-keys
+- POST /open-api/enterprise/v1/upload-encryption-key
+- GET /open-api/enterprise/v1/encryption-keys
+
+__Other__
+
+- Move the v1 versions of the endpoints above into the deprecated folder
+
 # 20261202
 __Card__
 
