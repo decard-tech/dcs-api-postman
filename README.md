@@ -2,7 +2,7 @@
 ## dcs-api-postman
 Postman is an API Collaboration Platform.
 
-Decard now offer the Postman Collections and Environments (JSON files) for a quicker and easier usage of our RESTful APIs.
+DCS now offers the Postman Collections and Environments (JSON files) for a quicker and easier usage of our RESTful APIs.
 You only need to import and set up with your own API and secret keys to begin.
 
 # How to import and configure 
@@ -18,6 +18,12 @@ Select the `Environments` tab on the left, choose an environment, and set your `
 
 Select your newly-added `environment` from the environment dropdown menu. On Mac, this is at top right, to the left of the eye icon.
 <img width="1261" alt="image" src="https://github.com/user-attachments/assets/b64e7383-7248-4af3-a762-051974d62343">
+
+# Which collection to use
+Choose the collection and the environment with the same name:
+
+- `DCS API - Partner-Managed`: see [Partner-Managed changelog](./Partner-Managed_Changelog.md)
+- `DCS API - DeCard-Managed`: see [DeCard-Managed changelog](./DeCard-Managed_Changelog.md)
 
 # Sample values
 Values such as `YOUR_CARD_ID` in the requests are placeholders. Replace them with your own values before you send the request.

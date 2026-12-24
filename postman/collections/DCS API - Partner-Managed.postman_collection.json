@@ -1,7 +1,7 @@
 {
   "info": {
     "_postman_id": "e9a1318d-98b3-4865-bfaa-0f8d15d7148e",
-    "name": "Card Bridge OpenAPI",
+    "name": "DCS API - Partner-Managed",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -1770,7 +1770,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"customerId\": \"YOUR_CUSTOMER_ID\",\n    \"kycTicketId\": \"YOUR_KYC_TICKET_ID\",\n    \"type\": \"7\",\n    \"otpStatus\": \"1\",\n    \"language\": \"zh\",\n    \"theme\": \"default\",\n    \"mode\": \"dark\",\n    \"profileId\": \"YOUR_PROFILE_ID\",\n    \"userAgent\": \"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 DeCard/1.0.0 (iOS 1.20.0)\"\n}",
+              "raw": "{\n    \"customerId\": \"YOUR_CUSTOMER_ID\",\n    \"kycTicketId\": \"YOUR_KYC_TICKET_ID\",\n    \"type\": \"7\",\n    \"otpStatus\": \"1\",\n    \"language\": \"zh\",\n    \"theme\": \"default\",\n    \"mode\": \"dark\",\n    \"profileId\": \"YOUR_PROFILE_ID\",\n    \"userAgent\": \"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 YourApp/1.0.0 (iOS 1.20.0)\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
