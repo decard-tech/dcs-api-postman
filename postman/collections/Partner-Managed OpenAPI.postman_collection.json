@@ -1,7 +1,7 @@
 {
   "info": {
     "_postman_id": "e9a1318d-98b3-4865-bfaa-0f8d15d7148e",
-    "name": "DCS API - Partner-Managed",
+    "name": "Partner-Managed OpenAPI",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [

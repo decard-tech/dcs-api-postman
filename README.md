@@ -22,8 +22,8 @@ Select your newly-added `environment` from the environment dropdown menu. On Mac
 # Which collection to use
 Choose the collection and the environment with the same name:
 
-- `DCS API - Partner-Managed`: see [Partner-Managed changelog](./Partner-Managed_Changelog.md)
-- `DCS API - DeCard-Managed`: see [DeCard-Managed changelog](./DeCard-Managed_Changelog.md)
+- `Partner-Managed OpenAPI`: see [Partner-Managed changelog](./Partner-Managed_Changelog.md)
+- `DeCard-Managed OpenAPI`: see [DeCard-Managed changelog](./DeCard-Managed_Changelog.md)
 
 # Sample values
 Values such as `YOUR_CARD_ID` in the requests are placeholders. Replace them with your own values before you send the request.

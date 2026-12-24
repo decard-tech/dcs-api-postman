@@ -1,7 +1,7 @@
 {
   "info": {
     "_postman_id": "cbaea984-6a28-4822-a282-3aae06f068cc",
-    "name": "DCS API - DeCard-Managed",
+    "name": "DeCard-Managed OpenAPI",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "48701158",
     "_collection_link": "https://go.postman.co/collection/48701158-cbaea984-6a28-4822-a282-3aae06f068cc?source=collection_link"
